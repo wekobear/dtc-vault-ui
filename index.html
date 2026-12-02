@@ -1,0 +1,4647 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <meta
+      name="description"
+      content="DTCVault 跨境独立站竞品情报、转化案例与 Shopify Agent Skills。"
+    />
+    <title>DTCVault · 独立站赢家库 &amp; MCP</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #111211;
+        --surface: #181917;
+        --raise: #20211e;
+        --input: #151613;
+        --line: #2c2d28;
+        --strong: #3c3d35;
+        --ink: #f4f2e9;
+        --text: #dcddd4;
+        --muted: #a3a59b;
+        --soft: #83867b;
+        --accent: #ff794d;
+        --accent-hover: #ff8d69;
+        --wash: #35231c;
+        --mint: #a7d9a0;
+        --focus: #ff9b70;
+        --aside: 234px;
+        --header: 69px;
+        --ease: 180ms cubic-bezier(0.2, 0.75, 0.25, 1);
+        font:
+          14px/1.5 -apple-system,
+          BlinkMacSystemFont,
+          'Segoe UI',
+          'PingFang SC',
+          'Microsoft YaHei',
+          'Noto Sans CJK SC',
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+      :root[data-theme='light'] {
+        color-scheme: light;
+        --bg: #f8f7f2;
+        --surface: #fffefa;
+        --raise: #f1efe7;
+        --input: #f5f4ee;
+        --line: #e6e2d7;
+        --strong: #cec9ba;
+        --ink: #23241e;
+        --text: #35372f;
+        --muted: #5e6154;
+        --soft: #66695d;
+        --accent: #ff794d;
+        --accent-hover: #ff8d69;
+        --wash: #fae4d9;
+        --mint: #37683d;
+        --focus: #b74827;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        min-width: 320px;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+      }
+      button {
+        color: inherit;
+        cursor: pointer;
+      }
+      button:disabled {
+        cursor: default;
+        opacity: 0.5;
+      }
+      button,
+      input,
+      select,
+      a {
+        -webkit-tap-highlight-color: transparent;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      select:focus-visible,
+      a:focus-visible,
+      summary:focus-visible,
+      [tabindex='-1']:focus-visible {
+        outline: 2px solid var(--focus);
+        outline-offset: 3px;
+      }
+      a {
+        color: inherit;
+      }
+      button {
+        border: 0;
+        background: none;
+      }
+      h1,
+      h2,
+      h3,
+      h4,
+      p {
+        margin: 0;
+      }
+      h1,
+      h2,
+      h3,
+      h4 {
+        color: var(--ink);
+      }
+      svg {
+        display: block;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .icon {
+        width: 18px;
+        height: 18px;
+        flex: none;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.65;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .icon.sm {
+        width: 15px;
+        height: 15px;
+      }
+      .icon.lg {
+        width: 22px;
+        height: 22px;
+      }
+      .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+      .skip {
+        position: fixed;
+        left: 12px;
+        top: 10px;
+        transform: translateY(-200%);
+        z-index: 20;
+        background: var(--accent);
+        color: #20140f;
+        padding: 8px 12px;
+        border-radius: 6px;
+      }
+      .skip:focus {
+        transform: none;
+      }
+      .topbar {
+        height: var(--header);
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        display: grid;
+        grid-template-columns: var(--aside) auto minmax(160px, 1fr) auto;
+        align-items: center;
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        height: 100%;
+        padding: 0 0 0 22px;
+        text-align: left;
+        white-space: nowrap;
+      }
+      .brand-mark {
+        width: 37px;
+        height: 37px;
+        display: grid;
+        place-items: center;
+        background: var(--accent);
+        color: #241711;
+        border-radius: 10px;
+        flex: none;
+      }
+      .brand-mark .icon {
+        width: 24px;
+        height: 24px;
+        stroke-width: 1.7;
+      }
+      .brand-name {
+        font-size: 21px;
+        letter-spacing: -0.065em;
+        font-weight: 805;
+        color: var(--ink);
+        line-height: 1.05;
+      }
+      .brand-caption {
+        display: block;
+        margin-top: 4px;
+        font-size: 10px;
+        letter-spacing: 0.04em;
+        color: var(--muted);
+        font-weight: 550;
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        gap: 3px;
+        height: 100%;
+        white-space: nowrap;
+      }
+      .nav button {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        padding: 0 11px;
+        height: 100%;
+        font-size: 13px;
+        color: var(--muted);
+        font-weight: 610;
+        transition: color var(--ease);
+      }
+      .nav button:hover,
+      .nav button[aria-current='page'] {
+        color: var(--ink);
+      }
+      .nav button[aria-current='page'] .icon {
+        color: var(--accent);
+      }
+      .nav button[aria-current='page']::after {
+        content: '';
+        position: absolute;
+        inset: auto 10px -1px;
+        height: 2px;
+        border-radius: 2px;
+        background: var(--accent);
+      }
+      .search {
+        height: 37px;
+        width: min(100%, 316px);
+        justify-self: end;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin-left: 10px;
+        padding: 0 9px 0 11px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--input);
+        color: var(--muted);
+        transition: border-color var(--ease);
+      }
+      .search:focus-within {
+        border-color: var(--focus);
+      }
+      .search input {
+        min-width: 0;
+        width: 100%;
+        border: 0;
+        outline: 0;
+        background: none;
+        color: var(--ink);
+        font-size: 12px;
+      }
+      .search input::placeholder {
+        color: var(--soft);
+      }
+      .search input::-webkit-search-cancel-button {
+        display: none;
+      }
+      kbd {
+        display: inline-grid;
+        place-items: center;
+        min-width: 22px;
+        padding: 1px 5px;
+        font: 11px/1.4 inherit;
+        font-size: 11px;
+        color: var(--muted);
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        background: var(--raise);
+        white-space: nowrap;
+      }
+      .search button {
+        padding: 2px;
+        display: grid;
+        place-items: center;
+        color: var(--muted);
+      }
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        padding: 0 22px 0 13px;
+      }
+      .icon-btn {
+        width: 36px;
+        height: 36px;
+        display: inline-grid;
+        place-items: center;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        color: var(--muted);
+        transition:
+          background var(--ease),
+          color var(--ease),
+          border-color var(--ease);
+        flex: none;
+      }
+      .icon-btn:hover,
+      .icon-btn[aria-pressed='true'] {
+        color: var(--ink);
+        background: var(--raise);
+        border-color: var(--strong);
+      }
+      .icon-btn[aria-pressed='true'] .icon,
+      .bookmark[aria-pressed='true'] .icon {
+        fill: var(--accent);
+        color: var(--accent);
+      }
+      .shell {
+        display: grid;
+        grid-template-columns: var(--aside) minmax(0, 1fr);
+        min-height: calc(100vh - var(--header));
+      }
+      .shell.wide,
+      .shell.aside-collapsed {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .sidebar {
+        position: sticky;
+        top: var(--header);
+        align-self: start;
+        height: calc(100dvh - var(--header));
+        display: flex;
+        flex-direction: column;
+        overflow: auto;
+        scrollbar-width: thin;
+        border-right: 1px solid var(--line);
+        background: var(--surface);
+        padding: 18px 15px 15px;
+      }
+      .aside-collapsed .sidebar,
+      .wide .sidebar {
+        display: none;
+      }
+      .side-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 5px 12px;
+        color: var(--ink);
+        font-size: 14px;
+        font-weight: 710;
+      }
+      .side-head span {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .side-head button {
+        width: 31px;
+        height: 31px;
+      }
+      .side-group {
+        padding: 15px 0;
+        border-top: 1px solid var(--line);
+      }
+      .side-group summary,
+      .group-label {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 5px;
+        padding: 0 5px;
+        margin: 0 0 8px;
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 680;
+        letter-spacing: 0.045em;
+        list-style: none;
+      }
+      .side-group summary {
+        cursor: pointer;
+        margin-bottom: 0;
+      }
+      .side-group[open] summary {
+        margin-bottom: 8px;
+      }
+      .side-group summary::-webkit-details-marker {
+        display: none;
+      }
+      .side-group:not([open]) summary .icon {
+        transform: rotate(-90deg);
+      }
+      .side-option,
+      .signal {
+        min-height: 34px;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        text-align: left;
+        border-radius: 7px;
+        padding: 4px 7px;
+        color: var(--muted);
+        font-size: 12px;
+        transition:
+          background var(--ease),
+          color var(--ease);
+      }
+      .side-option:hover,
+      .signal:hover {
+        background: var(--raise);
+        color: var(--ink);
+      }
+      .side-option[aria-pressed='true'] {
+        background: var(--wash);
+        color: var(--ink);
+        font-weight: 660;
+      }
+      .side-option[aria-pressed='true'] .icon {
+        color: var(--focus);
+      }
+      .side-option .qty {
+        margin-left: auto;
+        color: var(--soft);
+        font-size: 11px;
+      }
+      .side-option input {
+        accent-color: var(--accent);
+        margin: 0;
+        width: 14px;
+        height: 14px;
+        flex: none;
+      }
+      .side-option:has(input:checked) {
+        color: var(--ink);
+      }
+      .signal {
+        justify-content: space-between;
+        cursor: pointer;
+      }
+      .signal input {
+        width: 26px;
+        height: 15px;
+        border: 1px solid var(--strong);
+        background: var(--raise);
+        appearance: none;
+        border-radius: 20px;
+        margin: 0;
+        position: relative;
+        flex: none;
+        cursor: pointer;
+      }
+      .signal input::after {
+        content: '';
+        position: absolute;
+        left: 2px;
+        top: 2px;
+        width: 9px;
+        height: 9px;
+        border-radius: 100%;
+        background: var(--soft);
+        transition: transform var(--ease);
+      }
+      .signal input:checked {
+        background: var(--accent);
+        border-color: var(--accent);
+      }
+      .signal input:checked::after {
+        transform: translateX(11px);
+        background: #231711;
+      }
+      .side-footer {
+        margin-top: auto;
+        padding-top: 10px;
+      }
+      .side-note {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        padding: 10px 9px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .side-note span {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+      .side-note:hover {
+        background: var(--raise);
+        color: var(--ink);
+      }
+      main {
+        min-width: 0;
+        width: 100%;
+        max-width: 1600px;
+        margin: 0 auto;
+        padding: 26px clamp(22px, 2.7vw, 45px) 18px;
+      }
+      .hero {
+        position: relative;
+        isolation: isolate;
+        min-height: 280px;
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+        border: 1px solid #37362b;
+        border-radius: 16px;
+        background: #1b1c16;
+        color: #efeee4;
+      }
+      .hero::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(ellipse at 80% 49%, #66332250 0%, transparent 55%),
+          linear-gradient(106deg, #20211a, #191a15 49%, #191615);
+        z-index: -2;
+      }
+      .hero-copy {
+        position: relative;
+        z-index: 1;
+        padding: 28px 0 28px clamp(25px, 3.2vw, 48px);
+        width: 51%;
+      }
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 11px;
+        font-weight: 670;
+        letter-spacing: 0.11em;
+        color: var(--muted);
+      }
+      .hero .eyebrow {
+        color: #e5af9a;
+      }
+      .hero .eyebrow::before {
+        content: '';
+        width: 15px;
+        height: 1px;
+        background: #ff794d;
+      }
+      .hero h1 {
+        margin: 10px 0 12px;
+        color: #f6f2e7;
+        font-size: clamp(36px, 4vw, 62px);
+        font-weight: 830;
+        line-height: 1.1;
+        letter-spacing: -0.055em;
+      }
+      .hero h1 span {
+        color: #ff794d;
+        display: block;
+      }
+      .hero p {
+        color: #b8baac;
+        font-size: 13px;
+        line-height: 1.7;
+      }
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+        margin-top: 20px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        min-height: 36px;
+        padding: 7px 12px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--surface);
+        color: var(--ink);
+        font-size: 12px;
+        font-weight: 650;
+        text-decoration: none;
+        transition:
+          color var(--ease),
+          background var(--ease),
+          border-color var(--ease),
+          transform var(--ease);
+        white-space: nowrap;
+      }
+      .btn:hover {
+        background: var(--raise);
+        border-color: var(--strong);
+      }
+      .btn:active,
+      .icon-btn:active {
+        transform: translateY(1px);
+      }
+      .btn.primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #25150e;
+        font-weight: 760;
+      }
+      .btn.primary:hover {
+        background: var(--accent-hover);
+        border-color: var(--accent-hover);
+      }
+      .btn.quiet {
+        background: transparent;
+      }
+      .hero .btn.quiet {
+        border-color: #43443a;
+        color: #e2dfd2;
+      }
+      .hero .btn.quiet:hover {
+        background: #343127;
+      }
+      .hero-art {
+        position: absolute;
+        inset: 0 0 0 auto;
+        width: 59%;
+        height: 100%;
+        overflow: visible;
+        z-index: -1;
+      }
+      .hero-art .route {
+        stroke-dasharray: 4 5;
+        animation: route 14s linear infinite;
+      }
+      @keyframes route {
+        to {
+          stroke-dashoffset: -90;
+        }
+      }
+      .workspace-head {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 13px;
+        margin: 24px 0 14px;
+        scroll-margin-top: calc(var(--header) + 15px);
+      }
+      .workspace-head h1,
+      .workspace-head h2 {
+        font-size: 26px;
+        letter-spacing: -0.04em;
+        line-height: 1.2;
+      }
+      .workspace-head p {
+        color: var(--muted);
+        margin-top: 6px;
+        font-size: 12px;
+      }
+      .workspace-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+      }
+      .workspace-tools,
+      .toolbar-group {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .workspace-tools {
+        justify-content: flex-end;
+      }
+      .seg {
+        display: inline-flex;
+        gap: 2px;
+        padding: 3px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--input);
+        max-width: 100%;
+      }
+      .seg button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-height: 28px;
+        border-radius: 5px;
+        padding: 4px 8px;
+        color: var(--muted);
+        font-size: 11px;
+        white-space: nowrap;
+        transition:
+          background var(--ease),
+          color var(--ease);
+      }
+      .seg button:hover,
+      .seg button[aria-pressed='true'] {
+        color: var(--ink);
+      }
+      .seg button[aria-pressed='true'] {
+        background: var(--raise);
+        box-shadow: inset 0 0 0 1px var(--line);
+      }
+      .seg button em {
+        color: var(--mint);
+        font-style: normal;
+        font-size: 9px;
+      }
+      .sort {
+        position: relative;
+        display: flex;
+        align-items: center;
+      }
+      .sort select {
+        appearance: none;
+        min-height: 36px;
+        padding: 5px 30px 5px 10px;
+        border-radius: 8px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--muted);
+        font-size: 12px;
+        cursor: pointer;
+      }
+      .sort .icon {
+        right: 8px;
+        pointer-events: none;
+        position: absolute;
+        color: var(--muted);
+      }
+      .tag-row,
+      .chips {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      .chip,
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        border-radius: 5px;
+        min-height: 22px;
+        padding: 2px 7px;
+        border: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 10px;
+        white-space: nowrap;
+      }
+      .chip {
+        min-height: 30px;
+        padding: 4px 9px;
+        font-size: 11px;
+        background: var(--surface);
+        transition:
+          background var(--ease),
+          border-color var(--ease);
+      }
+      .chip:hover,
+      .chip[aria-pressed='true'] {
+        background: var(--raise);
+        border-color: var(--strong);
+        color: var(--ink);
+      }
+      .chip[aria-pressed='true'] {
+        background: var(--wash);
+        color: var(--ink);
+      }
+      .tag.accent {
+        color: var(--focus);
+        background: var(--wash);
+        border-color: transparent;
+      }
+      .tag.green {
+        color: var(--mint);
+        border-color: var(--line);
+        background: var(--input);
+      }
+      .dot {
+        width: 6px;
+        height: 6px;
+        background: currentColor;
+        display: inline-block;
+        border-radius: 99px;
+        flex: none;
+      }
+      .controls-row {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 0 0 14px;
+      }
+      .controls-row .tag {
+        font-size: 11px;
+      }
+      .clear-link {
+        color: var(--focus);
+        font-size: 12px;
+        padding: 3px 5px;
+      }
+      .clear-link:hover {
+        text-decoration: underline;
+      }
+      .card-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+      .flow-card,
+      .skill-card {
+        position: relative;
+        min-width: 0;
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        overflow: hidden;
+        background: var(--surface);
+        transition:
+          transform var(--ease),
+          border-color var(--ease),
+          box-shadow var(--ease);
+      }
+      .flow-card:hover,
+      .flow-card:focus-within,
+      .skill-card:hover {
+        border-color: var(--strong);
+        box-shadow: 0 9px 28px #0002;
+      }
+      .flow-card:hover {
+        transform: translateY(-2px);
+      }
+      .flow-hit {
+        display: block;
+        width: 100%;
+        padding: 0;
+        text-align: left;
+      }
+      .flow-hit:focus-visible {
+        outline-offset: -3px;
+      }
+      .card-art {
+        height: 221px;
+        overflow: hidden;
+        position: relative;
+        isolation: isolate;
+        background:
+          radial-gradient(ellipse at 45% 15%, var(--art-hi), transparent 64%),
+          var(--art);
+        color: var(--mock-dark);
+      }
+      .card-art::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background-image: radial-gradient(
+          currentColor 0.65px,
+          transparent 0.7px
+        );
+        background-size: 12px 12px;
+        opacity: 0.15;
+        mask-image: linear-gradient(105deg, #000, transparent 70%);
+      }
+      .art-label {
+        position: absolute;
+        z-index: 2;
+        top: 11px;
+        left: 11px;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        border: 1px solid #ffffff4d;
+        border-radius: 5px;
+        padding: 4px 6px;
+        background: #fff9;
+        color: #25251f;
+        font-size: 9px;
+        font-weight: 740;
+        letter-spacing: 0.025em;
+        backdrop-filter: blur(10px);
+      }
+      .nodes {
+        position: absolute;
+        right: 11px;
+        top: 11px;
+        display: flex;
+        align-items: center;
+        color: var(--mock-dark);
+        opacity: 0.75;
+      }
+      .nodes i {
+        height: 5px;
+        width: 5px;
+        border: 1px solid currentColor;
+        border-radius: 50%;
+      }
+      .nodes i:first-child,
+      .nodes i:last-child {
+        background: currentColor;
+      }
+      .nodes b {
+        width: 6px;
+        border-top: 1px solid currentColor;
+      }
+      .devices {
+        height: 100%;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 15px;
+        padding: 35px 13px 0;
+      }
+      .phone {
+        width: clamp(96px, 38%, 141px);
+        height: 226px;
+        border: 3px solid #252720;
+        border-radius: 11px;
+        flex: none;
+        overflow: hidden;
+        box-shadow:
+          0 12px 25px #211d174a,
+          0 0 0 1px #ffffff45;
+        background: var(--mock-bg);
+        transform: rotate(-6deg);
+        transform-origin: 50% 28%;
+      }
+      .phone + .phone {
+        transform: rotate(6deg) translateY(11px);
+      }
+      .phone:nth-child(1) {
+        margin-left: 0;
+      }
+      .device-link {
+        position: absolute;
+        left: 50%;
+        top: 58%;
+        transform: translate(-50%, -50%);
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        z-index: 2;
+        display: grid;
+        place-items: center;
+        background: #201e19;
+        color: #fff4e8;
+        box-shadow: 0 2px 7px #0004;
+      }
+      .device-link .icon {
+        width: 13px;
+        height: 13px;
+      }
+      .desktop-frame {
+        width: 85%;
+        max-width: 390px;
+        margin: 34px auto 0;
+        height: 230px;
+        overflow: hidden;
+        border: 3px solid #252720;
+        border-radius: 10px;
+        box-shadow: 0 12px 25px #211d174a;
+        background: var(--mock-bg);
+        transform: rotate(-3deg);
+      }
+      .browserbar {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        padding: 5px 8px;
+        background: #282923;
+      }
+      .browserbar i {
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: #b2b1a0;
+      }
+      .browserbar span {
+        margin: auto;
+        color: #d1d0be;
+        font:
+          6px/1.4 ui-monospace,
+          monospace;
+      }
+      .section-preview {
+        width: 74%;
+        max-width: 270px;
+        height: fit-content;
+        min-height: 196px;
+        margin: 36px auto 0;
+        border: 1px solid #302e243b;
+        box-shadow: 0 10px 28px #29251533;
+        border-radius: 9px;
+        overflow: hidden;
+        background: var(--mock-bg);
+        transform: rotate(-3deg);
+        font-size: 10px;
+      }
+      .section-preview .mock {
+        font-size: 9px;
+      }
+      .flow-body {
+        padding: 14px 13px 12px;
+      }
+      .brand-row {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        padding-right: 34px;
+      }
+      .brand-avatar {
+        width: 35px;
+        height: 35px;
+        border-radius: 8px;
+        display: grid;
+        place-items: center;
+        flex: none;
+        background: var(--art);
+        color: var(--mock-dark);
+        font-size: 14px;
+        font-weight: 830;
+        letter-spacing: -0.07em;
+        white-space: nowrap;
+      }
+      .brand-avatar.long {
+        font-size: 10px;
+        letter-spacing: -0.035em;
+      }
+      .brand-row h3 {
+        font-size: 16px;
+        font-weight: 750;
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+      }
+      .brand-row p {
+        font-size: 11px;
+        color: var(--muted);
+        margin-top: 3px;
+      }
+      .flow-meta {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        justify-content: space-between;
+        border-top: 1px solid var(--line);
+        margin-top: 12px;
+        padding-top: 9px;
+        color: var(--muted);
+        font-size: 10px;
+      }
+      .flow-meta .metric {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        white-space: nowrap;
+      }
+      .flow-meta b {
+        color: var(--text);
+        font-size: 11px;
+        font-weight: 700;
+      }
+      .flow-meta .metric:nth-child(1) .icon {
+        color: var(--focus);
+      }
+      .bookmark {
+        position: absolute;
+        right: 10px;
+        top: 229px;
+        width: 34px;
+        height: 34px;
+        display: grid;
+        place-items: center;
+        color: var(--muted);
+        border-radius: 7px;
+      }
+      .bookmark:hover,
+      .bookmark[aria-pressed='true'] {
+        background: var(--raise);
+        color: var(--ink);
+      }
+      .list-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin: 25px 0 0;
+        padding: 14px 0 3px;
+        border-top: 1px solid var(--line);
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .list-foot button {
+        padding: 4px 0;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--muted);
+      }
+      .list-foot button:hover {
+        color: var(--ink);
+      }
+      .mock {
+        height: 100%;
+        background: var(--mock-bg);
+        color: #23241c;
+        font-size: 8px;
+        line-height: 1.33;
+        container-type: inline-size;
+        overflow: hidden;
+        text-align: left;
+      }
+      .mock * {
+        font-variant-numeric: tabular-nums;
+      }
+      .mocknav {
+        height: 22px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 7px;
+        border-bottom: 1px solid #20201a19;
+        background: var(--mock-bg);
+        color: var(--mock-dark);
+      }
+      .mocknav strong {
+        font-size: 11px;
+        letter-spacing: -0.065em;
+        line-height: 1;
+      }
+      .mocknav .icon {
+        width: 9px;
+        height: 9px;
+      }
+      .mock-inner {
+        padding: 7px 8px 9px;
+      }
+      .mock-kicker {
+        color: var(--mock-dark);
+        font-size: 0.8em;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+      }
+      .mock h4 {
+        color: #222319;
+        font-size: 1.48em;
+        font-weight: 850;
+        line-height: 1.12;
+        margin: 3px 0 4px;
+        letter-spacing: -0.05em;
+      }
+      .mock p {
+        font-size: 0.92em;
+        line-height: 1.36;
+        margin: 4px 0;
+      }
+      .mock .visual {
+        height: auto;
+        aspect-ratio: 1.55;
+        position: relative;
+        overflow: hidden;
+        background: var(--art);
+        display: grid;
+        place-items: center;
+        border-radius: 3px;
+        isolation: isolate;
+        margin-bottom: 5px;
+      }
+      .visual > svg {
+        width: 100%;
+        height: 100%;
+      }
+      .cover {
+        position: relative;
+        background: var(--mock-dark);
+        padding: 7px 7px 6px;
+        isolation: isolate;
+        color: #fff9e6;
+        overflow: hidden;
+        min-height: 83px;
+      }
+      .cover h4 {
+        font-size: 1.64em;
+        color: inherit;
+        max-width: 77%;
+        position: relative;
+        z-index: 1;
+      }
+      .cover p {
+        color: #fff9e6;
+        max-width: 64%;
+      }
+      .cover .cover-kicker {
+        font-size: 0.72em;
+        font-weight: 740;
+        color: #fff9e6;
+        opacity: 0.83;
+      }
+      .cover .cover-product {
+        position: absolute;
+        width: 57%;
+        height: 94%;
+        right: -3%;
+        bottom: -5%;
+        opacity: 0.87;
+      }
+      .cover.product-right h4 {
+        max-width: 66%;
+      }
+      .mock .mock-line {
+        padding: 4px 0;
+        border-bottom: 1px solid #29281722;
+        display: flex;
+        gap: 4px;
+        align-items: start;
+      }
+      .mock-line b {
+        display: grid;
+        place-items: center;
+        font-size: 0.85em;
+        width: 12px;
+        height: 12px;
+        flex: none;
+        border-radius: 50%;
+        background: var(--art);
+        color: var(--mock-dark);
+      }
+      .stars {
+        color: #86611e;
+        font-size: 0.92em;
+        letter-spacing: 0.06em;
+      }
+      .stars small {
+        letter-spacing: 0;
+        color: #505245;
+      }
+      .mock-choice,
+      .mock-item {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        padding: 4px 4px;
+        margin: 4px 0;
+        border: 1px solid #22221735;
+        border-radius: 3px;
+        font-size: 0.85em;
+      }
+      .mock-choice.is-selected,
+      .mock-choice:has(input:checked) {
+        border-color: var(--mock-dark);
+        background: color-mix(in srgb, var(--art) 49%, white);
+      }
+      .mock-choice:has(input:not(:checked)) {
+        background: none;
+      }
+      .mock-choice .radio-dot {
+        width: 0.85em;
+        height: 0.85em;
+        appearance: none;
+        flex: none;
+        border: 1px solid var(--mock-dark);
+        border-radius: 50%;
+        margin: 0;
+      }
+      .mock-choice .radio-dot:checked,
+      .mock-choice.is-selected .radio-dot {
+        background: radial-gradient(var(--mock-dark) 46%, transparent 49%);
+      }
+      .mock-choice strong,
+      .mock-item strong {
+        margin-left: auto;
+        white-space: nowrap;
+      }
+      .mock-btn {
+        display: grid;
+        place-items: center;
+        width: 100%;
+        margin: 5px 0 0;
+        padding: 4px;
+        border: 0;
+        border-radius: 3px;
+        color: #fffaee;
+        background: var(--mock-dark);
+        font-size: 0.9em;
+        font-weight: 750;
+      }
+      .mock-progress {
+        height: 5px;
+        margin: 6px 0;
+        border-radius: 10px;
+        background: #27241725;
+        overflow: hidden;
+      }
+      .mock-progress span {
+        display: block;
+        height: 100%;
+        background: var(--mock-dark);
+        border-radius: 10px;
+        transition: width var(--ease);
+      }
+      .mock-product-thumb {
+        height: 25px;
+        width: 27px;
+        flex: none;
+        border-radius: 3px;
+        background: var(--art);
+      }
+      .mock-item .item-copy {
+        min-width: 0;
+      }
+      .mock-item .item-copy b,
+      .mock-item .item-copy em {
+        display: block;
+      }
+      .mock-item .item-copy em {
+        font-style: normal;
+        font-size: 0.9em;
+        color: #4c5040;
+      }
+      .mock-cart-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 7px;
+      }
+      .mock-cart-head h4 {
+        margin: 4px 0;
+      }
+      .mock-cart-head .icon {
+        width: 12px;
+        height: 12px;
+      }
+      .mock-upsell {
+        margin: 7px 0 2px;
+        padding-top: 6px;
+        border-top: 1px solid #22221735;
+        font-weight: 760;
+      }
+      .mock-caption {
+        background: var(--mock-dark);
+        color: #fff7e9;
+        padding: 4px;
+        text-align: center;
+        font-weight: 670;
+        font-size: 0.8em;
+      }
+      .mock-compare {
+        border-collapse: collapse;
+        width: 100%;
+        margin-top: 5px;
+        font-size: 0.9em;
+      }
+      .mock-compare th,
+      .mock-compare td {
+        padding: 4px 3px;
+        border-bottom: 1px solid #29281724;
+        text-align: center;
+      }
+      .mock-compare th:first-child,
+      .mock-compare td:first-child {
+        text-align: left;
+      }
+      .mock-compare td:nth-child(2),
+      .mock-compare th:nth-child(2) {
+        background: color-mix(in srgb, var(--art) 57%, white);
+        color: var(--mock-dark);
+        font-weight: 800;
+      }
+      .mock-video {
+        position: relative;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        height: 85px;
+        border-radius: 4px;
+        background: radial-gradient(at 50% 20%, var(--art-hi), var(--art));
+      }
+      .mock-video > svg {
+        width: 100%;
+        height: 100%;
+      }
+      .mock-play {
+        position: absolute;
+        display: grid;
+        place-items: center;
+        width: 27px;
+        height: 27px;
+        border-radius: 50%;
+        background: #211c18db;
+        color: #fff;
+      }
+      .mock-play .icon {
+        width: 14px;
+        height: 14px;
+      }
+      .mock-bundle {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 4px;
+        margin: 7px 0;
+      }
+      .mock-tier {
+        padding: 4px 2px;
+        border: 1px solid #29281740;
+        border-radius: 3px;
+        text-align: center;
+      }
+      .mock-tier:nth-child(2) {
+        background: color-mix(in srgb, var(--art) 70%, white);
+        border-color: var(--mock-dark);
+      }
+      .mock-tier .mock-product-thumb {
+        width: 100%;
+        height: 24px;
+        background: none;
+      }
+      .mock-tier b,
+      .mock-tier small {
+        display: block;
+      }
+      .mock-tier small {
+        font-size: 0.85em;
+      }
+      .mock-clickable {
+        cursor: pointer;
+      }
+      .mock-clickable:focus-visible {
+        outline: 2px solid var(--mock-dark);
+        outline-offset: 2px;
+      }
+      .mock .review-nav {
+        display: flex;
+        justify-content: space-between;
+        gap: 4px;
+        margin-top: 5px;
+      }
+      .mock .review-nav button {
+        border: 1px solid #29281740;
+        padding: 4px;
+        color: var(--mock-dark);
+        border-radius: 4px;
+      }
+      .mock .review-nav .icon {
+        width: 12px;
+        height: 12px;
+      }
+      @container (min-width:250px) {
+        .mocknav {
+          height: 29px;
+          padding: 0 10px;
+        }
+        .mocknav strong {
+          font-size: 14px;
+        }
+        .mocknav .icon {
+          width: 12px;
+          height: 12px;
+        }
+        .mock-inner {
+          padding: 9px 11px;
+        }
+        .mock .product-grid {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+          align-items: start;
+          gap: 10px;
+        }
+        .mock .product-grid .visual {
+          aspect-ratio: 1.1;
+        }
+        .mock .cover {
+          min-height: 100px;
+          padding: 10px;
+        }
+        .mock .cover h4 {
+          font-size: 1.95em;
+        }
+        .mock .cover .cover-product {
+          width: 45%;
+          height: 112%;
+          right: 1%;
+        }
+        .mock .mock-bundle {
+          gap: 7px;
+        }
+        .mock .mock-tier {
+          padding: 6px 2px;
+        }
+        .mock-tier .mock-product-thumb {
+          height: 40px;
+        }
+        .mock-video {
+          height: 110px;
+        }
+      }
+      .empty {
+        min-height: 255px;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        text-align: center;
+        border: 1px dashed var(--line);
+        border-radius: 12px;
+        color: var(--muted);
+      }
+      .empty .icon {
+        margin: 0 auto 9px;
+        color: var(--focus);
+      }
+      .empty p {
+        margin: 5px 0 13px;
+        font-size: 12px;
+      }
+      .secondary-hero {
+        padding: 30px max(24px, 3vw);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background:
+          radial-gradient(
+            ellipse at right center,
+            var(--wash),
+            transparent 65%
+          ),
+          var(--surface);
+        min-height: 174px;
+      }
+      .secondary-hero h1 {
+        margin: 8px 0;
+        font-size: clamp(29px, 4.4vw, 48px);
+        line-height: 1.12;
+        letter-spacing: -0.045em;
+      }
+      .secondary-hero p {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .secondary-mark {
+        color: var(--accent);
+        border: 1px solid var(--strong);
+        background: var(--bg);
+        width: 70px;
+        height: 70px;
+        flex: none;
+        display: grid;
+        place-items: center;
+        border-radius: 16px;
+        transform: rotate(-7deg);
+      }
+      .secondary-mark .icon {
+        width: 34px;
+        height: 34px;
+      }
+      .skill-card {
+        display: flex;
+        flex-direction: column;
+        padding: 13px;
+        gap: 12px;
+      }
+      .skill-preview {
+        height: 144px;
+        overflow: hidden;
+        background: radial-gradient(at top left, var(--art-hi), var(--art));
+        color: #211e19;
+        padding: 12px;
+        border-radius: 8px;
+        position: relative;
+      }
+      .skill-preview .file-label {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        font:
+          700 10px/1.4 ui-monospace,
+          monospace;
+      }
+      .skill-preview .file-label .icon {
+        width: 13px;
+        height: 13px;
+      }
+      .skill-preview .section-preview {
+        margin: 12px auto 0;
+        width: 82%;
+        min-height: 0;
+        transform: rotate(-4deg);
+      }
+      .skill-info {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        align-items: flex-start;
+      }
+      .skill-info h3 {
+        font-size: 17px;
+        line-height: 1.3;
+      }
+      .skill-info p {
+        color: var(--muted);
+        font-size: 12px;
+        margin-top: 5px;
+      }
+      .skill-client-list {
+        font-size: 10px;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+      .skill-actions {
+        margin-top: auto;
+        padding-top: 11px;
+        border-top: 1px solid var(--line);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 7px;
+      }
+      .skill-actions > span {
+        display: flex;
+        gap: 4px;
+        align-items: center;
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .config-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(255px, 0.6fr);
+        gap: 16px;
+        margin-top: 14px;
+      }
+      .panel {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 17px;
+        min-width: 0;
+      }
+      .panel h3 {
+        font-size: 16px;
+      }
+      .panel p {
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 6px;
+      }
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        margin-bottom: 13px;
+      }
+      .tabs button {
+        min-height: 36px;
+        padding: 5px 10px;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .tabs button[aria-pressed='true'],
+      .tabs button:hover {
+        color: var(--ink);
+        border-color: var(--strong);
+        background: var(--raise);
+      }
+      .tabs button[aria-pressed='true'] {
+        box-shadow: inset 0 -2px var(--accent);
+      }
+      .field {
+        display: block;
+        color: var(--muted);
+        font-size: 12px;
+        margin: 12px 0;
+      }
+      .field input {
+        display: block;
+        width: 100%;
+        height: 40px;
+        margin-top: 5px;
+        padding: 0 9px;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        background: var(--input);
+        color: var(--ink);
+      }
+      .field input[aria-invalid='true'] {
+        border-color: var(--focus);
+      }
+      .input-message {
+        color: var(--muted);
+        font-size: 11px;
+        margin-top: -5px;
+        line-height: 1.6;
+      }
+      .input-message.error {
+        color: var(--focus);
+      }
+      .code-block {
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--input);
+        margin-top: 10px;
+      }
+      .code-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 5px;
+        padding: 6px 9px;
+        border-bottom: 1px solid var(--line);
+        color: var(--muted);
+        font:
+          11px ui-monospace,
+          monospace;
+      }
+      .code-head .btn {
+        min-height: 30px;
+        white-space: nowrap;
+      }
+      .code-block pre {
+        margin: 0;
+        padding: 13px;
+        max-height: 380px;
+        overflow: auto;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        tab-size: 2;
+        color: var(--text);
+        font:
+          11px/1.65 ui-monospace,
+          SFMono-Regular,
+          Menlo,
+          monospace;
+      }
+      .setup-list {
+        padding-left: 19px;
+        margin-bottom: 5px;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.7;
+      }
+      .setup-list li + li {
+        margin-top: 8px;
+      }
+      .pricing-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+        margin: 14px 0;
+      }
+      .price-card {
+        display: flex;
+        flex-direction: column;
+        gap: 11px;
+      }
+      .price-card.featured {
+        border-color: var(--accent);
+        background:
+          radial-gradient(ellipse at top, var(--wash), transparent 65%),
+          var(--surface);
+      }
+      .price-card h3 {
+        font-size: 14px;
+      }
+      .amount {
+        display: flex;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 4px;
+        color: var(--ink);
+        font-weight: 800;
+        font-size: clamp(23px, 3.4vw, 35px);
+        letter-spacing: -0.055em;
+        line-height: 1.12;
+      }
+      .amount span {
+        color: var(--muted);
+        font-size: 11px;
+        letter-spacing: 0;
+        font-weight: 500;
+      }
+      .price-card ul {
+        list-style: none;
+        margin: 0 0 5px;
+        padding: 0;
+        display: grid;
+        gap: 8px;
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .price-card li {
+        display: flex;
+        align-items: flex-start;
+        gap: 6px;
+      }
+      .price-card li .icon {
+        color: var(--mint);
+      }
+      .price-card .btn {
+        margin-top: auto;
+      }
+      dialog {
+        padding: 0;
+        margin: 0 0 0 auto;
+        position: fixed;
+        inset: 0 0 0 auto;
+        width: min(770px, 100%);
+        max-width: 100%;
+        height: 100dvh;
+        max-height: 100%;
+        border: 0;
+        border-left: 1px solid var(--line);
+        background: var(--bg);
+        color: var(--text);
+        overflow: hidden;
+        box-shadow: -14px 0 64px #0004;
+      }
+      dialog[open] {
+        display: flex;
+        flex-direction: column;
+        animation: sheet-in 190ms ease-out;
+      }
+      dialog::backdrop {
+        background: #090907b5;
+        backdrop-filter: blur(3px);
+      }
+      @keyframes sheet-in {
+        from {
+          transform: translateX(22px);
+          opacity: 0.7;
+        }
+      }
+      body:has(dialog[open]) {
+        overflow: hidden;
+      }
+      .dialog-head {
+        flex: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 14px 20px;
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+      }
+      .dialog-head .eyebrow {
+        letter-spacing: 0.035em;
+        margin-bottom: 2px;
+      }
+      .dialog-head h2 {
+        font-size: 20px;
+        line-height: 1.2;
+        letter-spacing: -0.03em;
+      }
+      .dialog-actions {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .dialog-main {
+        min-height: 0;
+        flex: 1;
+        overflow: auto;
+        overscroll-behavior: contain;
+        padding: 17px 20px 24px;
+      }
+      .dialog-foot {
+        padding: 10px 20px;
+        flex: none;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        background: var(--surface);
+        border-top: 1px solid var(--line);
+      }
+      .dialog-foot .btn {
+        min-height: 38px;
+      }
+      .stepper {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 6px;
+        margin-bottom: 12px;
+      }
+      .stepper button {
+        position: relative;
+        min-height: 58px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 6px;
+        text-align: left;
+        padding: 6px 7px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        color: var(--muted);
+        background: var(--surface);
+        font-size: 11px;
+      }
+      .stepper button:not(:last-child)::after {
+        content: '';
+        position: absolute;
+        right: -7px;
+        width: 6px;
+        top: 50%;
+        border-top: 1px solid var(--strong);
+      }
+      .stepper button span {
+        display: grid;
+        place-items: center;
+        width: 22px;
+        height: 22px;
+        flex: none;
+        border-radius: 5px;
+        border: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 10px;
+      }
+      .stepper button[aria-pressed='true'] {
+        border-color: var(--accent);
+        color: var(--ink);
+        background: var(--wash);
+      }
+      .stepper button[aria-pressed='true'] span {
+        border-color: var(--accent);
+        background: var(--accent);
+        color: #27140e;
+      }
+      .detail-preview {
+        display: grid;
+        grid-template-columns: minmax(185px, 0.8fr) minmax(0, 1fr);
+        gap: 14px;
+        align-items: stretch;
+      }
+      .detail-art {
+        min-height: 305px;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        padding: 14px;
+        border-radius: 10px;
+        background: radial-gradient(at top, var(--art-hi), var(--art));
+        color: #26251f;
+      }
+      .demo-frame {
+        width: min(100%, 197px);
+        border: 4px solid #272722;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 6px 22px #29291545;
+        background: var(--mock-bg);
+      }
+      .demo-frame.desktop-demo {
+        width: 100%;
+        max-width: 420px;
+      }
+      .demo-frame .mock {
+        font-size: 10px;
+      }
+      .detail-note {
+        padding: 13px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .detail-note h3 {
+        font-size: 18px;
+        line-height: 1.25;
+      }
+      .detail-note p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.65;
+      }
+      .detail-note .tag {
+        align-self: flex-start;
+      }
+      .number-note {
+        border-top: 1px solid var(--line);
+        margin-top: auto;
+        padding-top: 9px;
+      }
+      .number-note strong {
+        font-size: 22px;
+        display: block;
+        color: var(--mint);
+      }
+      .number-note .result-text {
+        font-size: 15px;
+      }
+      .intel {
+        margin-top: 17px;
+      }
+      .intel h3 {
+        margin-bottom: 8px;
+      }
+      .stat-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 7px;
+      }
+      .stat {
+        padding: 8px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+      }
+      .stat small {
+        display: block;
+        color: var(--muted);
+        font-size: 10px;
+      }
+      .stat strong {
+        display: block;
+        color: var(--ink);
+        font-size: 17px;
+        line-height: 1.3;
+        overflow-wrap: anywhere;
+      }
+      .tech {
+        margin-top: 10px;
+        padding: 11px;
+        display: grid;
+        gap: 9px;
+      }
+      .tech-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .tech-row > strong {
+        color: var(--ink);
+        margin-right: 3px;
+      }
+      .swatch {
+        height: 17px;
+        width: 17px;
+        display: inline-block;
+        border: 1px solid var(--strong);
+        border-radius: 50%;
+      }
+      .skill-modal .detail-preview {
+        margin: 13px 0;
+      }
+      .skill-modal .detail-art {
+        min-height: 245px;
+      }
+      .skill-modal .code-block {
+        margin-top: 14px;
+      }
+      .detail-notice {
+        margin-top: 10px;
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .toast {
+        position: fixed;
+        right: 19px;
+        bottom: 17px;
+        z-index: 40;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--raise);
+        color: var(--ink);
+        border: 1px solid var(--strong);
+        border-radius: 9px;
+        padding: 10px 13px;
+        font-size: 12px;
+        box-shadow: 0 7px 25px #0004;
+        max-width: calc(100% - 38px);
+      }
+      .toast .icon {
+        color: var(--mint);
+      }
+      @media (max-width: 1260px) {
+        :root {
+          --aside: 210px;
+        }
+        .topbar {
+          grid-template-columns: var(--aside) auto minmax(148px, 1fr) auto;
+        }
+        .brand {
+          padding-left: 16px;
+        }
+        .nav button {
+          padding: 0 8px;
+          gap: 5px;
+          font-size: 12px;
+        }
+        .header-actions {
+          padding-right: 15px;
+        }
+        .card-art {
+          height: 196px;
+        }
+        .bookmark {
+          top: 203px;
+        }
+        .workspace-tools {
+          gap: 6px;
+        }
+      }
+      @media (max-width: 1110px) {
+        .nav button .icon {
+          display: none;
+        }
+        .flow-meta {
+          gap: 6px;
+        }
+        .flow-meta .metric {
+          gap: 3px;
+        }
+        .flow-meta .metric .icon {
+          width: 12px;
+          height: 12px;
+        }
+        .flow-meta .metric:last-child {
+          display: none;
+        }
+        .search kbd {
+          display: none;
+        }
+      }
+      @media (max-width: 899px) {
+        :root {
+          --header: 106px;
+          --aside: 196px;
+        }
+        .topbar {
+          grid-template-columns: minmax(160px, 1fr) minmax(135px, 1fr) auto;
+          grid-template-rows: 60px 45px;
+        }
+        .nav {
+          grid-column: 1/-1;
+          grid-row: 2;
+          justify-content: center;
+          gap: 8px;
+          border-top: 1px solid var(--line);
+        }
+        .nav button {
+          padding: 0 10px;
+        }
+        .nav button .icon {
+          display: block;
+        }
+        .search {
+          margin-left: 0;
+        }
+        .card-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .sidebar {
+          padding-inline: 10px;
+        }
+        .hero {
+          min-height: 254px;
+        }
+        .hero-copy {
+          width: 63%;
+        }
+        .hero-art {
+          width: 57%;
+          right: -5%;
+        }
+        .pricing-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 699px) {
+        :root {
+          --header: 105px;
+        }
+        .shell {
+          display: block;
+        }
+        .topbar {
+          grid-template-columns: auto minmax(0, 1fr) auto;
+        }
+        .brand {
+          padding-left: 12px;
+          gap: 7px;
+        }
+        .brand-mark {
+          height: 32px;
+          width: 32px;
+          border-radius: 8px;
+        }
+        .brand-mark .icon {
+          width: 20px;
+          height: 20px;
+        }
+        .brand-name {
+          font-size: 19px;
+        }
+        .brand-caption {
+          display: none;
+        }
+        .search {
+          width: calc(100% - 10px);
+          height: 36px;
+          gap: 5px;
+          padding: 0 6px;
+        }
+        .search .icon {
+          width: 14px;
+          height: 14px;
+        }
+        .search input {
+          font-size: 12px;
+        }
+        .header-actions {
+          padding: 0 10px 0 6px;
+          gap: 4px;
+        }
+        .header-actions .icon-btn {
+          width: 34px;
+          height: 36px;
+        }
+        .nav {
+          justify-content: space-around;
+          gap: 0;
+        }
+        .nav button {
+          font-size: 11px;
+          padding: 0 5px;
+          gap: 4px;
+        }
+        .nav button .icon {
+          width: 14px;
+          height: 14px;
+        }
+        .nav button[aria-current='page']::after {
+          inset-inline: 4px;
+        }
+        .sidebar {
+          position: fixed;
+          z-index: 12;
+          inset: var(--header) auto 0 0;
+          width: min(283px, 87vw);
+          box-shadow: 10px 0 40px #0006;
+          display: none;
+        }
+        .shell.mobile-filters .sidebar {
+          display: flex;
+        }
+        .mobile-filters .filter-backdrop {
+          display: block !important;
+          position: fixed;
+          z-index: 11;
+          inset: var(--header) 0 0;
+          background: #0d0d0b9c;
+        }
+        .side-option,
+        .signal {
+          min-height: 40px;
+        }
+        .side-note {
+          min-height: 37px;
+        }
+        main {
+          padding: 14px 12px 15px;
+        }
+        .hero {
+          min-height: 247px;
+          border-radius: 12px;
+        }
+        .hero-copy {
+          width: 100%;
+          padding: 21px 13px 21px 17px;
+        }
+        .hero h1 {
+          font-size: clamp(35px, 8vw, 53px);
+          margin-block: 8px;
+        }
+        .hero p {
+          font-size: 11px;
+          max-width: 235px;
+        }
+        .hero-art {
+          width: 72%;
+          right: -20%;
+          opacity: 0.48;
+          mask-image: linear-gradient(90deg, transparent, #000 35%);
+        }
+        .hero-actions {
+          margin-top: 14px;
+          gap: 5px;
+        }
+        .hero-actions .btn {
+          min-height: 39px;
+        }
+        .workspace-head {
+          margin: 20px 0 11px;
+          align-items: start;
+          flex-wrap: wrap;
+        }
+        .workspace-head h1,
+        .workspace-head h2 {
+          font-size: 22px;
+        }
+        .workspace-head p {
+          margin-top: 3px;
+        }
+        .workspace-tools {
+          justify-content: flex-start;
+          gap: 5px;
+        }
+        .seg button,
+        .sort select {
+          min-height: 35px;
+        }
+        .workspace-tools .icon-btn {
+          height: 40px;
+          width: 40px;
+        }
+        .card-grid {
+          gap: 9px;
+        }
+        .card-art {
+          height: 167px;
+        }
+        .flow-body {
+          padding: 9px;
+        }
+        .brand-avatar {
+          width: 30px;
+          height: 30px;
+        }
+        .brand-row {
+          gap: 6px;
+          padding-right: 25px;
+        }
+        .brand-row h3 {
+          font-size: 14px;
+        }
+        .brand-row p {
+          font-size: 10px;
+        }
+        .bookmark {
+          top: 172px;
+          right: 4px;
+          width: 34px;
+          height: 36px;
+        }
+        .flow-meta {
+          margin-top: 8px;
+          padding-top: 7px;
+          justify-content: start;
+          font-size: 9px;
+        }
+        .flow-meta b {
+          font-size: 10px;
+        }
+        .art-label {
+          top: 7px;
+          left: 7px;
+        }
+        .nodes {
+          top: 9px;
+          right: 7px;
+        }
+        .devices {
+          gap: 10px;
+          padding-inline: 6px;
+        }
+        .phone {
+          width: 43%;
+          min-width: 66px;
+          height: 190px;
+        }
+        .phone .mock {
+          font-size: 6.7px;
+        }
+        .phone .mocknav {
+          height: 17px;
+          padding-inline: 4px;
+        }
+        .phone .mocknav strong {
+          font-size: 8px;
+        }
+        .phone .mock-inner {
+          padding: 4px;
+        }
+        .device-link {
+          width: 17px;
+          height: 17px;
+        }
+        .desktop-frame {
+          height: 185px;
+        }
+        .section-preview {
+          width: 82%;
+          margin-top: 31px;
+        }
+        .section-preview .mock {
+          font-size: 8px;
+        }
+        .secondary-hero {
+          min-height: 140px;
+          padding: 17px;
+        }
+        .secondary-mark {
+          width: 49px;
+          height: 49px;
+          border-radius: 11px;
+        }
+        .secondary-mark .icon {
+          width: 25px;
+          height: 25px;
+        }
+        .config-layout {
+          grid-template-columns: 1fr;
+          gap: 9px;
+        }
+        .skill-card {
+          padding: 9px;
+          gap: 8px;
+        }
+        .skill-preview {
+          height: 116px;
+          padding: 8px;
+        }
+        .skill-info h3 {
+          font-size: 14px;
+        }
+        .skill-info p {
+          font-size: 11px;
+        }
+        .skill-actions .btn {
+          white-space: normal;
+        }
+        .dialog-head,
+        .dialog-main,
+        .dialog-foot {
+          padding-inline: 11px;
+        }
+        .dialog-main {
+          padding-top: 11px;
+        }
+        .stepper button {
+          padding: 5px 4px;
+          flex-direction: column;
+          align-items: start;
+          gap: 4px;
+          min-height: 56px;
+          font-size: 10px;
+        }
+        .stepper button span {
+          height: 17px;
+          width: 18px;
+        }
+        .detail-preview {
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+          gap: 7px;
+        }
+        .detail-art {
+          padding: 7px;
+          min-height: 242px;
+        }
+        .detail-note {
+          padding: 9px;
+          gap: 6px;
+        }
+        .detail-note h3 {
+          font-size: 14px;
+        }
+        .detail-note p {
+          font-size: 11px;
+        }
+        .demo-frame .mock {
+          font-size: 9px;
+        }
+        .stat-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .dialog-foot .btn {
+          flex: 1;
+          white-space: normal;
+        }
+        .list-foot {
+          margin-top: 16px;
+        }
+      }
+      @media (max-width: 420px) {
+        .card-grid {
+          grid-template-columns: 1fr;
+        }
+        .card-art {
+          height: 203px;
+        }
+        .phone {
+          width: 38%;
+          min-width: 90px;
+          height: 225px;
+        }
+        .phone .mock {
+          font-size: 8px;
+        }
+        .phone .mocknav {
+          height: 22px;
+        }
+        .phone .mock-inner {
+          padding: 7px;
+        }
+        .phone .mocknav strong {
+          font-size: 11px;
+        }
+        .devices {
+          gap: 18px;
+        }
+        .bookmark {
+          top: 210px;
+          right: 8px;
+        }
+        .flow-meta .metric:last-child {
+          display: flex;
+        }
+        .flow-meta {
+          justify-content: space-between;
+        }
+        .section-preview {
+          width: 75%;
+        }
+        .skill-preview {
+          height: 143px;
+        }
+        .skill-info h3 {
+          font-size: 17px;
+        }
+        .skill-card {
+          padding: 12px;
+        }
+        .price-card {
+          padding: 11px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+          scroll-behavior: auto !important;
+        }
+      }
+      .cover-product svg,
+      .mock-product-thumb svg {
+        width: 100%;
+        height: 100%;
+      }
+      .flow-hit {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        height: 100%;
+        border-radius: inherit;
+      }
+      .bookmark {
+        z-index: 3;
+      }
+      button.mock-tier:nth-child(2) {
+        border-color: #29281740;
+        background: none;
+      }
+      button.mock-tier[aria-pressed='true'] {
+        border-color: var(--mock-dark);
+        background: color-mix(in srgb, var(--art) 70%, white);
+      }
+      .manual-copy {
+        display: block;
+        width: 100%;
+        min-height: 200px;
+        padding: 12px;
+        margin-top: 10px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        color: var(--text);
+        background: var(--input);
+        font:
+          12px/1.6 ui-monospace,
+          monospace;
+      }
+      input:focus-visible,
+      textarea:focus-visible {
+        outline: 2px solid var(--focus);
+      }
+      .search input:focus-visible {
+        outline: 0;
+      }
+      .sidebar {
+        scrollbar-color: var(--strong) transparent;
+      }
+      .controls-row > .tag {
+        max-width: 100%;
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+      body {
+        min-width: 0;
+      }
+      @media (max-width: 699px) {
+        .topbar {
+          grid-template-columns: max-content minmax(0, 1fr) max-content;
+        }
+        .search {
+          min-width: 0;
+        }
+        .workspace-tools {
+          max-width: 100%;
+        }
+      }
+      @media (max-width: 390px) {
+        .nav button {
+          padding-inline: 4px;
+          font-size: 10px;
+        }
+        .nav button .icon {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" class="visually-hidden" aria-hidden="true">
+      <defs>
+        <symbol id="i-logo" viewBox="0 0 24 24">
+          <path d="m12 3 8 4.5-8 4.5-8-4.5L12 3Z" />
+          <path d="m4 11.8 8 4.5 8-4.5M4 16.1l8 4.5 8-4.5" />
+          <path d="M12 12v8.5" />
+        </symbol>
+        <symbol id="i-flow" viewBox="0 0 24 24">
+          <rect x="2.5" y="3" width="6" height="6" rx="1.3" />
+          <rect x="15.5" y="15" width="6" height="6" rx="1.3" />
+          <path d="M8.5 6h6a4 4 0 0 1 4 4v5M5.5 9v6a3 3 0 0 0 3 3h7" />
+        </symbol>
+        <symbol id="i-grid" viewBox="0 0 24 24">
+          <rect x="3" y="3" width="7" height="7" rx="1.4" />
+          <rect x="14" y="3" width="7" height="7" rx="1.4" />
+          <rect x="3" y="14" width="7" height="7" rx="1.4" />
+          <rect x="14" y="14" width="7" height="7" rx="1.4" />
+        </symbol>
+        <symbol id="i-terminal" viewBox="0 0 24 24">
+          <rect x="3" y="4" width="18" height="16" rx="3" />
+          <path d="m7 9 3 3-3 3m6 0h4" />
+        </symbol>
+        <symbol id="i-plug" viewBox="0 0 24 24">
+          <path
+            d="m16 3-3 3m8 2-3 3m-7-6 8 8m-6-6-4.5 4.5a4.2 4.2 0 0 0 6 6L19 13m-9 5-5 5"
+          />
+        </symbol>
+        <symbol id="i-search" viewBox="0 0 24 24">
+          <circle cx="10.5" cy="10.5" r="6.5" />
+          <path d="m16 16 4 4" />
+        </symbol>
+        <symbol id="i-sun" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="4" />
+          <path
+            d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"
+          />
+        </symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24">
+          <path d="M20.5 15A8.8 8.8 0 0 1 9 3.5a9 9 0 1 0 11.5 11.5Z" />
+        </symbol>
+        <symbol id="i-save" viewBox="0 0 24 24">
+          <path d="M6 5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16l-6-4-6 4z" />
+        </symbol>
+        <symbol id="i-filter" viewBox="0 0 24 24">
+          <path
+            d="M4 6h4m4 0h8M4 12h10m4 0h2M4 18h2m4 0h10M8 4v4m6 2v4m-8 2v4"
+          />
+        </symbol>
+        <symbol id="i-panel" viewBox="0 0 24 24">
+          <rect x="3" y="4" width="18" height="16" rx="2" />
+          <path d="M9 4v16m6-11-3 3 3 3" />
+        </symbol>
+        <symbol id="i-chevron" viewBox="0 0 24 24">
+          <path d="m6 9 6 6 6-6" />
+        </symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24">
+          <path d="M4 12h15m-6-6 6 6-6 6" />
+        </symbol>
+        <symbol id="i-up" viewBox="0 0 24 24">
+          <path d="M12 20V4m-6 6 6-6 6 6" />
+        </symbol>
+        <symbol id="i-close" viewBox="0 0 24 24">
+          <path d="m6 6 12 12M6 18 18 6" />
+        </symbol>
+        <symbol id="i-supp" viewBox="0 0 24 24">
+          <path
+            d="M4.6 18.7a5 5 0 0 1 0-7.1l7-7a5 5 0 1 1 7.1 7.1l-7 7a5 5 0 0 1-7.1 0Zm3.5-10.6 7.8 7.8"
+          />
+        </symbol>
+        <symbol id="i-beauty" viewBox="0 0 24 24">
+          <path
+            d="M12 21a6 6 0 0 0 6-6c0-4-6-11-6-11s-6 7-6 11a6 6 0 0 0 6 6Z"
+          />
+          <path d="M9 16a3 3 0 0 0 3 2" />
+        </symbol>
+        <symbol id="i-pet" viewBox="0 0 24 24">
+          <path
+            d="M12 12c2 0 3 2 5 4 2 3 0 5-2 4-2-.8-4-.8-6 0-2 1-4-1-2-4 2-2 3-4 5-4Z"
+          />
+          <ellipse
+            cx="4.8"
+            cy="10"
+            rx="1.6"
+            ry="2.2"
+            transform="rotate(-20 4.8 10)"
+          />
+          <ellipse
+            cx="19.2"
+            cy="10"
+            rx="1.6"
+            ry="2.2"
+            transform="rotate(20 19.2 10)"
+          />
+          <ellipse cx="9" cy="6.5" rx="1.6" ry="2.2" />
+          <ellipse cx="15" cy="6.5" rx="1.6" ry="2.2" />
+        </symbol>
+        <symbol id="i-out" viewBox="0 0 24 24">
+          <path d="M13 2 4 14h7l-1 8 10-12h-7l1-8Z" />
+        </symbol>
+        <symbol id="i-shirt" viewBox="0 0 24 24">
+          <path d="m8 4-5 3 2 5 3-1v9h8v-9l3 1 2-5-5-3a4 4 0 0 1-8 0Z" />
+        </symbol>
+        <symbol id="i-mobile" viewBox="0 0 24 24">
+          <rect x="7" y="2.5" width="10" height="19" rx="2" />
+          <path d="M11 18.5h2" />
+        </symbol>
+        <symbol id="i-desktop" viewBox="0 0 24 24">
+          <rect x="3" y="3.5" width="18" height="13" rx="2" />
+          <path d="M12 16.5V21m-4 0h8" />
+        </symbol>
+        <symbol id="i-flame" viewBox="0 0 24 24">
+          <path
+            d="M12 22c-4 0-7-3-7-7 0-3 1.5-5 3-6-.2 3 2 3 2.5 1.5C12 7 11 5 13 2c1 4 6 7 6 13 0 4-3 7-7 7Z"
+          />
+          <path
+            d="M12 22c-2 0-3-1.5-3-3 0-1.3 2-3 3-5 1 2 3 3.7 3 5 0 1.5-1 3-3 3Z"
+          />
+        </symbol>
+        <symbol id="i-eye" viewBox="0 0 24 24">
+          <path d="M2 12s3.7-6 10-6 10 6 10 6-3.7 6-10 6-10-6-10-6Z" />
+          <circle cx="12" cy="12" r="2.5" />
+        </symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 7v5l3 2" />
+        </symbol>
+        <symbol id="i-bag" viewBox="0 0 24 24">
+          <path d="M5 7h14l1 14H4L5 7Zm4 1V6a3 3 0 0 1 6 0v2" />
+        </symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </symbol>
+        <symbol id="i-copy" viewBox="0 0 24 24">
+          <rect x="8" y="8" width="12" height="12" rx="2" />
+          <path d="M16 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1" />
+        </symbol>
+        <symbol id="i-doc" viewBox="0 0 24 24">
+          <path d="M5 3h9l5 5v13H5zM14 3v5h5m-10 5h6m-6 4h6" />
+        </symbol>
+        <symbol id="i-download" viewBox="0 0 24 24">
+          <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />
+        </symbol>
+        <symbol id="i-check" viewBox="0 0 24 24">
+          <path d="m4 12 5 5L20 6" />
+        </symbol>
+        <symbol id="i-play" viewBox="0 0 24 24">
+          <path d="m8 5 11 7-11 7Z" />
+        </symbol>
+        <symbol id="i-back" viewBox="0 0 24 24">
+          <path d="M20 12H5m6-6-6 6 6 6" />
+        </symbol>
+        <symbol id="i-spark" viewBox="0 0 24 24">
+          <path
+            d="M12 2c.5 7 3 9.5 10 10-7 .5-9.5 3-10 10-.5-7-3-9.5-10-10 7-.5 9.5-3 10-10Z"
+          />
+        </symbol>
+      </defs>
+    </svg>
+    <a class="skip" href="#main">跳到主要内容</a>
+    <header class="topbar">
+      <button
+        class="brand"
+        type="button"
+        data-view="flows"
+        aria-label="DTCVault · 独立站赢家库 &amp; MCP"
+      >
+        <span class="brand-mark"
+          ><svg class="icon" aria-hidden="true"><use href="#i-logo" /></svg
+        ></span>
+        <span
+          ><span class="brand-name">DTCVault</span
+          ><span class="brand-caption">独立站赢家库 &amp; MCP</span></span
+        >
+      </button>
+      <nav class="nav" aria-label="主导航">
+        <button type="button" data-view="flows"
+          ><svg class="icon" aria-hidden="true"><use href="#i-flow" /></svg
+          >全链路漏斗库</button
+        >
+        <button type="button" data-view="sections"
+          ><svg class="icon" aria-hidden="true"><use href="#i-grid" /></svg
+          >高转化切片库</button
+        >
+        <button type="button" data-view="skills"
+          ><svg class="icon" aria-hidden="true"><use href="#i-terminal" /></svg
+          >复刻 Skills 市场</button
+        >
+        <button type="button" data-view="mcp"
+          ><svg class="icon" aria-hidden="true"><use href="#i-plug" /></svg>MCP
+          接入与定价</button
+        >
+      </nav>
+      <div class="search" role="search">
+        <svg class="icon sm" aria-hidden="true"><use href="#i-search" /></svg>
+        <input
+          id="search"
+          type="search"
+          aria-label="全局搜索"
+          placeholder="搜品牌、赛道、插件或打法"
+          autocomplete="off"
+        />
+        <kbd id="shortcut" aria-hidden="true">⌘ K</kbd>
+        <button id="search-clear" type="button" aria-label="清空搜索" hidden
+          ><svg class="icon sm" aria-hidden="true"><use href="#i-close" /></svg
+        ></button>
+      </div>
+      <div class="header-actions">
+        <button
+          id="saved-button"
+          class="icon-btn"
+          type="button"
+          data-action="saved"
+          aria-label="查看收藏"
+          title="查看收藏"
+          aria-pressed="false"
+          ><svg class="icon" aria-hidden="true"><use href="#i-save" /></svg
+        ></button>
+        <button
+          id="theme-button"
+          class="icon-btn"
+          type="button"
+          data-action="theme"
+          aria-label="切换到浅色主题"
+          title="切换到浅色主题"
+          ><svg class="icon" aria-hidden="true"><use href="#i-sun" /></svg
+        ></button>
+      </div>
+    </header>
+    <div class="shell" id="shell">
+      <button
+        type="button"
+        class="filter-backdrop"
+        data-action="filters"
+        aria-label="关闭筛选"
+        hidden
+      ></button>
+      <aside class="sidebar" id="sidebar" aria-label="案例筛选"></aside>
+      <main id="main" tabindex="-1"></main>
+    </div>
+    <dialog id="detail" aria-labelledby="dialog-title"></dialog>
+    <div id="toast" class="toast" role="status" hidden></div>
+    <div
+      id="result-status"
+      class="visually-hidden"
+      role="status"
+      aria-live="polite"
+    ></div>
+    <noscript
+      ><p style="padding: 20px"
+        >请启用 JavaScript，使用 DTCVault 的搜索、筛选与案例预览。</p
+      ></noscript
+    >
+    <script>
+      'use strict';
+      const $ = (selector, scope = document) => scope.querySelector(selector);
+      const $$ = (selector, scope = document) => [
+        ...scope.querySelectorAll(selector),
+      ];
+      const svg = (name, size = '') =>
+        `<svg class="icon ${size}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+      const escapeHTML = (value) =>
+        String(value).replace(
+          /[&<>"']/g,
+          (char) =>
+            ({
+              '&': '&amp;',
+              '<': '&lt;',
+              '>': '&gt;',
+              '"': '&quot;',
+              "'": '&#39;',
+            })[char],
+        );
+      const store = {
+        get(key, fallback) {
+          try {
+            return (
+              JSON.parse(localStorage.getItem('dtcvault.' + key)) ?? fallback
+            );
+          } catch {
+            return fallback;
+          }
+        },
+        set(key, value) {
+          try {
+            localStorage.setItem('dtcvault.' + key, JSON.stringify(value));
+          } catch {}
+        },
+      };
+      const niches = {
+        supplements: ['营养补剂', 'supp', 'Supplements'],
+        beauty: ['美妆护肤', 'beauty', 'Beauty'],
+        pet: ['宠物健康', 'pet', 'Pet Care'],
+        outdoor: ['户外与 E-Bike', 'out', '3C Outdoor'],
+        apparel: ['功能服饰', 'shirt', 'Apparel'],
+      };
+      const modules = {
+        buy: {
+          name: '首屏购买区',
+          term: 'Buy Box',
+          icon: 'bag',
+          desc: '在首屏交代规格、订阅折扣、配送周期与购买条件。',
+        },
+        bundle: {
+          name: '阶梯捆绑',
+          term: 'Bundle',
+          icon: 'grid',
+          desc: '用可对比的单件价和节省金额，帮助买家选择档位。',
+        },
+        compare: {
+          name: '竞品对比表',
+          term: 'Us vs Them',
+          icon: 'grid',
+          desc: '按可核验的规格、使用成本与服务条件呈现差异。',
+        },
+        article: {
+          name: '隐藏软文页',
+          term: 'Advertorial',
+          icon: 'doc',
+          desc: '让广告里的承诺延伸到清单式内容，再引导到商详。',
+        },
+        cart: {
+          name: '抽屉车凑单',
+          term: 'Slide Cart',
+          icon: 'bag',
+          desc: '结算入口保持可见，按差额展示免邮进度和推荐商品。',
+        },
+        ugc: {
+          name: '视频买家秀',
+          term: 'UGC',
+          icon: 'play',
+          desc: '让用户看到实际使用场景、买家反馈与商品规格。',
+        },
+      };
+      const brands = [
+        {
+          id: 'ag1',
+          name: 'AG1',
+          mark: 'AG1',
+          domain: 'drinkag1.com',
+          niche: 'supplements',
+          title: '从晨间习惯到订阅转化',
+          product: '每日营养补充粉',
+          lead: '一杯开始你的晨间营养',
+          reason: '每天只需一勺',
+          add: '旅行装补充包',
+          price: 79,
+          regular: 99,
+          visits: 2800000,
+          meta: 126,
+          tiktok: 42,
+          days: 148,
+          aov: 94,
+          theme: '定制主题',
+          apps: ['Recharge', 'Rebuy', 'Klaviyo'],
+          types: ['article', 'buy', 'cart', 'compare'],
+          hidden: true,
+          art: '#a8c093',
+          hi: '#d3e0af',
+          dark: '#263e29',
+          paper: '#f5f3e7',
+          shape: 'can',
+          palette: ['#223b2a', '#a8c093', '#f5f3e7', '#e7ab66'],
+          hook: '忙碌早晨也能补齐营养',
+          list: [
+            '补剂越多，越难坚持',
+            '把步骤减到每天一杯',
+            '看清每份用量与订阅周期',
+          ],
+        },
+        {
+          id: 'osea',
+          name: 'OSEA Malibu',
+          mark: 'OSEA',
+          domain: 'oseamalibu.com',
+          niche: 'beauty',
+          title: '身体护理套组的客单提升',
+          product: '海藻身体护理油',
+          lead: '让干燥肌肤恢复柔润',
+          reason: '浴后使用，清爽易吸收',
+          add: '海藻沐浴露',
+          price: 48,
+          regular: 60,
+          visits: 840000,
+          meta: 84,
+          tiktok: 31,
+          days: 103,
+          aov: 76,
+          theme: '定制主题',
+          apps: ['Rebuy', 'Klaviyo', 'Judge.me'],
+          types: ['buy', 'bundle', 'ugc', 'cart'],
+          hidden: false,
+          art: '#dfb2a3',
+          hi: '#fbd7bf',
+          dark: '#593227',
+          paper: '#fff5e9',
+          shape: 'bottle',
+          palette: ['#593227', '#dfb2a3', '#fff5e9', '#667753'],
+          hook: '浴后两分钟的身体护理',
+          list: [
+            '沐浴后薄涂护理油',
+            '按肤感偏好搭配产品',
+            '查看容量与使用顺序',
+          ],
+        },
+        {
+          id: 'native',
+          name: 'Native Pet',
+          mark: 'NP',
+          domain: 'nativepet.com',
+          niche: 'pet',
+          title: '把犬主问题变成购买理由',
+          product: '宠物消化营养粉',
+          lead: '给狗狗更简单的营养支持',
+          reason: '拌进每天的口粮',
+          add: '犬用营养软咀嚼',
+          price: 32,
+          regular: 40,
+          visits: 612000,
+          meta: 71,
+          tiktok: 24,
+          days: 87,
+          aov: 53,
+          theme: 'Refresh',
+          apps: ['Kaching Bundles', 'Judge.me', 'Klaviyo'],
+          types: ['article', 'bundle', 'compare', 'cart'],
+          hidden: true,
+          art: '#e5bd66',
+          hi: '#ffe59e',
+          dark: '#503313',
+          paper: '#fff8e8',
+          shape: 'pouch',
+          palette: ['#503313', '#e5bd66', '#fff8e8', '#bc5427'],
+          hook: '营养补充从每天一餐开始',
+          list: [
+            '先看配料和适用年龄',
+            '对照体重选择每餐份量',
+            '按观察周期决定是否补货',
+          ],
+        },
+        {
+          id: 'ridestar',
+          name: 'Ride1Up',
+          mark: 'R1',
+          domain: 'ride1up.com',
+          niche: 'outdoor',
+          title: '电助力车选型与配件连带',
+          product: '城市通勤电助力车',
+          lead: '把日常通勤换成骑行',
+          reason: '通勤与周末轻户外',
+          add: '城市骑行车锁',
+          price: 1295,
+          regular: 1495,
+          visits: 345000,
+          meta: 56,
+          tiktok: 12,
+          days: 72,
+          aov: 1440,
+          theme: '定制主题',
+          apps: ['Klaviyo', 'Judge.me'],
+          types: ['article', 'buy', 'compare', 'ugc'],
+          hidden: true,
+          art: '#a9b5c8',
+          hi: '#d9e8f4',
+          dark: '#26374b',
+          paper: '#f1f5f7',
+          shape: 'bike',
+          palette: ['#26374b', '#a9b5c8', '#f1f5f7', '#d57d49'],
+          hook: '城市通勤半径有多大',
+          list: [
+            '先按路况选择车型',
+            '比较实际续航与车重',
+            '按使用场景补齐配件',
+          ],
+        },
+        {
+          id: 'ten',
+          name: 'Ten Thousand',
+          mark: 'TT',
+          domain: 'tenthousand.cc',
+          niche: 'apparel',
+          title: '训练场景驱动套装选择',
+          product: '多场景训练短裤',
+          lead: '从深蹲到冲刺的训练短裤',
+          reason: '多口袋与弹力内衬',
+          add: '运动速干袜',
+          price: 68,
+          regular: 84,
+          visits: 198000,
+          meta: 39,
+          tiktok: 16,
+          days: 52,
+          aov: 111,
+          theme: 'Impulse',
+          apps: ['Kaching Bundles', 'Klaviyo'],
+          types: ['bundle', 'compare', 'ugc', 'cart'],
+          hidden: false,
+          art: '#aba3bf',
+          hi: '#d6cce4',
+          dark: '#383147',
+          paper: '#f5f1f8',
+          shape: 'shorts',
+          palette: ['#383147', '#aba3bf', '#f5f1f8', '#263b3f'],
+          hook: '一条短裤覆盖多种训练',
+          list: [
+            '用训练动作试穿',
+            '对照裤长和内衬选规格',
+            '按一周训练频率决定件数',
+          ],
+        },
+        {
+          id: 'ritual',
+          name: 'Ritual',
+          mark: 'ri',
+          domain: 'ritual.com',
+          niche: 'supplements',
+          title: '成分透明度引导订阅',
+          product: '复合维生素胶囊',
+          lead: '配方与用量都看得见',
+          reason: '每瓶 30 日装',
+          add: '随行收纳盒',
+          price: 33,
+          regular: 39,
+          visits: 1150000,
+          meta: 92,
+          tiktok: 36,
+          days: 112,
+          aov: 67,
+          theme: 'Dawn',
+          apps: ['Recharge', 'Judge.me', 'Klaviyo'],
+          types: ['article', 'buy', 'compare'],
+          hidden: true,
+          art: '#e4cf8f',
+          hi: '#fff0b4',
+          dark: '#50421a',
+          paper: '#fffbeb',
+          shape: 'bottle',
+          palette: ['#50421a', '#e4cf8f', '#fffbeb', '#328479'],
+          hook: '看懂复合维生素的配方表',
+          list: [
+            '对照标签理解每日用量',
+            '查看每种成分的来源',
+            '比较单次购买与订阅周期',
+          ],
+        },
+      ];
+      const steps = [
+        {
+          name: '社媒广告钩子',
+          icon: 'out',
+          title: '开头直接进入使用场景',
+          body: '首屏用一句话说清受众面临的问题，紧接着展示商品的使用方式。素材与下一页沿用同一承诺，并区分冷启动素材与再营销素材。',
+          metric: '落地页浏览率',
+          delta: '+8%',
+          compare: '以同一受众对照功能罗列版素材。',
+        },
+        {
+          name: '隐藏清单式软文页',
+          icon: 'doc',
+          title: '先回答购买前的问题',
+          body: '用三段短清单交代适用场景、选购标准与产品匹配点。把证据、规格和限制放在行动按钮之前，按钮直接进入对应商品。',
+          metric: '软文至商详点击率',
+          delta: '+14%',
+          compare: '对照相同流量直接进入商详的表现。',
+        },
+        {
+          name: '商详首屏购买区',
+          icon: 'bag',
+          title: '一眼比较单次购买与订阅',
+          body: '首屏显示评分、到手价、补货间隔与取消条件。选项切换时同步更新价格和按钮文字，访客无需滚动即可完成选择。',
+          metric: '商详加购率',
+          delta: '+6%',
+          compare: '对照价格和配送条件位于折叠区的版本。',
+        },
+        {
+          name: '抽屉车加购推荐',
+          icon: 'grid',
+          title: '用差额驱动补购',
+          body: '先展示已购商品和免邮差额，再给出与主商品兼容的补购项。加购后立即刷新差额、进度和订单小计，保留完整的结算入口。',
+          metric: '购物车客单价',
+          delta: '+11%',
+          compare: '对照无进度提示和推荐的购物车。',
+        },
+      ];
+      const typeStep = { article: 1, buy: 2, cart: 3 };
+      const sectionRecords = brands.flatMap((brand) =>
+        brand.types.map((type) => ({ id: brand.id + '-' + type, brand, type })),
+      );
+      const skills = [
+        {
+          id: 'subscription-buy-box',
+          title: '订阅折扣首屏购买区',
+          brand: 'ag1',
+          type: 'buy',
+          pro: false,
+          installs: 1648,
+          deliver: '商品区块、订阅选项与价格同步',
+        },
+        {
+          id: 'tiered-volume-bundle',
+          title: '多件阶梯捆绑',
+          brand: 'native',
+          type: 'bundle',
+          pro: true,
+          installs: 1280,
+          deliver: '套组档位、单件实付价与加购',
+        },
+        {
+          id: 'slide-cart-upsell',
+          title: '抽屉车免邮凑单',
+          brand: 'osea',
+          type: 'cart',
+          pro: true,
+          installs: 943,
+          deliver: '免邮进度、推荐 SKU 与小计更新',
+        },
+        {
+          id: 'listicle-advertorial',
+          title: '清单式广告软文页',
+          brand: 'ag1',
+          type: 'article',
+          pro: false,
+          installs: 717,
+          deliver: '清单段落、证据区与商详入口',
+        },
+        {
+          id: 'product-comparison',
+          title: '竞品规格对比表',
+          brand: 'ridestar',
+          type: 'compare',
+          pro: false,
+          installs: 522,
+          deliver: '可编辑对比行与移动端表头',
+        },
+        {
+          id: 'ugc-review-carousel',
+          title: '视频买家秀轮播',
+          brand: 'ten',
+          type: 'ugc',
+          pro: true,
+          installs: 486,
+          deliver: '视频封面、字幕与评价轮播',
+        },
+      ];
+      const clients = {
+        cursor: {
+          name: 'Cursor',
+          skill: '.cursor/skills',
+          file: '.cursor/mcp.json',
+          guide:
+            '把 dtcvault 合并到项目 .cursor/mcp.json 的 mcpServers，再在 Cursor 的 MCP 设置中查看状态。',
+        },
+        claude: {
+          name: 'Claude Code',
+          skill: '.claude/skills',
+          file: '.mcp.json',
+          guide: '在项目根目录运行命令。随后用 claude mcp list 查看连接状态。',
+        },
+        codex: {
+          name: 'Codex',
+          skill: '.agents/skills',
+          file: '~/.codex/config.toml',
+          guide:
+            '将对应服务器段落合并到 ~/.codex/config.toml，随后用 codex mcp list 查看状态。',
+        },
+        antigravity: {
+          name: 'Antigravity',
+          skill: '.agents/skills',
+          file: 'mcp_config.json',
+          guide:
+            '在 Antigravity 的 MCP 管理器打开原始配置，将 dtcvault 合并到 mcpServers 后刷新。',
+        },
+      };
+      const signs = {
+        meta: ['Meta 在投广告 > 50 条', (b) => b.meta > 50],
+        days: ['连续投放 > 60 天', (b) => b.days > 60],
+        visits: ['月访问量 > 200K', (b) => b.visits > 200000],
+        hidden: ['仅看隐藏广告落地页', (b) => b.hidden],
+      };
+      const routes = ['flows', 'sections', 'skills', 'mcp'];
+      const prefs = new Set(['light', 'dark']);
+      const storedBookmarks = store.get('bookmarks', []);
+      const state = {
+        view: 'flows',
+        search: '',
+        niche: 'all',
+        types: new Set(),
+        signals: new Set(),
+        device:
+          store.get('device', 'mobile') === 'desktop' ? 'desktop' : 'mobile',
+        sort: 'featured',
+        savedOnly: false,
+        bookmarks: new Set(
+          Array.isArray(storedBookmarks) ? storedBookmarks : [],
+        ),
+        collapsed: false,
+        mobileFilters: false,
+        groups: { niches: true, types: false, signals: true },
+        theme: prefs.has(store.get('theme')) ? store.get('theme') : 'dark',
+        billing: 'monthly',
+        client: 'cursor',
+        endpoint: '',
+        detail: null,
+      };
+      const main = $('#main');
+      const detail = $('#detail');
+      const search = $('#search');
+      const sidebar = $('#sidebar');
+      const mobileLayout = matchMedia('(max-width: 699px)');
+      const brandById = (id) => brands.find((brand) => brand.id === id);
+      const amount = (number) =>
+        'US$' +
+        new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 }).format(
+          number,
+        );
+      function compact(number) {
+        if (number >= 1000000)
+          return (number / 1000000).toFixed(2).replace(/\.?0+$/, '') + 'M';
+        if (number >= 1000)
+          return (
+            (number / 1000)
+              .toFixed(number >= 10000 ? 0 : 1)
+              .replace(/\.0$/, '') + 'K'
+          );
+        return String(number);
+      }
+      const styleBrand = (b) =>
+        `--art:${b.art};--art-hi:${b.hi};--mock-dark:${b.dark};--mock-bg:${b.paper}`;
+      const tag = (value, tone = '') =>
+        `<span class="tag ${tone}">${value}</span>`;
+      const button = (
+        label,
+        action,
+        glyph = '',
+        classes = '',
+        attributes = '',
+      ) =>
+        `<button type="button" class="btn ${classes}" data-action="${action}" ${attributes}>${glyph ? svg(glyph, 'sm') : ''}${label}</button>`;
+      const iconButton = (label, action, glyph, attributes = '') =>
+        `<button type="button" class="icon-btn" data-action="${action}" aria-label="${label}" title="${label}" ${attributes}>${svg(glyph, 'sm')}</button>`;
+      function productArt(b, variant = '') {
+        const label = b.mark;
+        const can =
+          '<path d="M-30-45Q-30-50-22-50H22Q30-50 30-45L27 39Q26 47 18 48H-19Q-27 47-28 39Z" fill="var(--mock-dark)"/><path d="M-26-15H27L25 27Q24 36 19 37H-19Q-24 36-25 28Z" fill="var(--art-hi)"/><rect x="-31" y="-53" width="62" height="11" rx="3" fill="#262921"/><path d="M-26-49h52M-26-46h52" stroke="#fff" opacity=".22"/>';
+        const bottle =
+          '<path d="M-10-50H10v17Q25-27 25-12v51q0 7-8 8h-34q-8-1-8-8v-51Q-25-27-10-33Z" fill="var(--mock-dark)"/><path d="M-9-61h32v5H5v9h-14Z" fill="#33271f"/><rect x="-12" y="-51" width="24" height="13" rx="1" fill="#2b2920"/><path d="M-22-12h44v43h-44z" fill="var(--art-hi)"/><path d="M-17-36q-7 12-6 25v40" stroke="#fff" stroke-width="2" opacity=".21" fill="none"/>';
+        const pouch =
+          '<path d="M-28-52H28l-2 7 6 30v51l-6 11h-52l-6-11v-51l6-30Z" fill="var(--mock-dark)"/><path d="M-28-33h56l4 19v45H-32v-45Z" fill="var(--art-hi)"/><path d="M-24-45h48M-24 37h48" stroke="#fff" stroke-width="2" opacity=".29"/><path d="M-25-37-30-14v49" stroke="#fff" opacity=".4" fill="none"/>';
+        const bike =
+          '<g stroke="#20262c" stroke-width="4" fill="none"><circle cx="-44" cy="23" r="28"/><circle cx="46" cy="23" r="28"/></g><g stroke="var(--mock-dark)" stroke-width="4" fill="none" stroke-linejoin="round"><path d="m-44 23 19-42 26 41h-45l15-33 60-6L1 22l30-39 15 40M31-17l-8-22 14-2M-25-19l-5-13m-10-1h23"/><path d="m8 15 19-25" stroke-width="8"/></g><circle cx="1" cy="22" r="6" fill="#222"/>';
+        const shorts =
+          '<path d="M-38-43q36 8 76 0l9 74-42 9-5-30-6 30-42-8Z" fill="var(--mock-dark)"/><path d="M-38-43q36 6 76 0l2 10q-40 6-80 0Z" fill="#22222c"/><path d="M-24-32-32 12m55-44 10 44M0-30v34" fill="none" stroke="#fff" stroke-width="1.5" opacity=".24"/><path d="M22-10h12v2H22" fill="var(--art-hi)"/>';
+        const pkg = { can, bottle, pouch, bike, shorts }[b.shape];
+        const packLabel = ['bike', 'shorts'].includes(b.shape)
+          ? ''
+          : `<text x="0" y="9" font-family="Arial,sans-serif" font-size="${label.length > 3 ? 13 : 19}" font-weight="800" text-anchor="middle" fill="var(--mock-dark)" letter-spacing="-1">${label}</text><path d="M-13 16h26m-9 5h18" stroke="var(--mock-dark)" stroke-width=".7" opacity=".55"/>`;
+        const thumbnail = variant === 'thumb';
+        return `<svg viewBox="0 0 180 115" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
+    ${thumbnail ? '' : '<path d="M0 93Q32 68 87 79t93-8v44H0Z" fill="var(--mock-dark)" opacity=".12"/><ellipse cx="90" cy="94" rx="54" ry="10" fill="var(--mock-dark)" opacity=".16"/><circle cx="91" cy="54" r="43" fill="var(--art-hi)" opacity=".57"/><path d="M19 68c19-17 30-24 49-28M16 73c23 3 38-5 51-19m78 22c-5-20-15-34-24-46m19 48c-16-4-23-10-31-19" stroke="var(--mock-dark)" fill="none" opacity=".32"/>'}
+    <g transform="translate(90 ${thumbnail ? 59 : 55}) rotate(${b.shape === 'bike' ? 0 : -10}) scale(${thumbnail ? 1.04 : 0.84})">${pkg}${packLabel}</g>
+  </svg>`;
+      }
+      function mockNav(b) {
+        return `<div class="mocknav">${svg('menu')}<strong>${b.name}</strong>${svg('bag')}</div>`;
+      }
+      function choice(label, price, selected, interactive, purchase) {
+        const radio = interactive
+          ? `<input class="radio-dot" type="radio" name="mock-purchase" value="${purchase}" ${selected ? 'checked' : ''}>`
+          : '<span class="radio-dot"></span>';
+        const content = `${radio}<span>${label}</span><strong>${amount(price)}</strong>`;
+        return interactive
+          ? `<label class="mock-choice mock-clickable">${content}</label>`
+          : `<div class="mock-choice ${selected ? 'is-selected' : ''}">${content}</div>`;
+      }
+      function visual(b) {
+        return `<div class="visual">${productArt(b)}</div>`;
+      }
+      function miniButton(label, name, interactive) {
+        return interactive
+          ? `<button class="mock-btn mock-clickable" type="button" data-detail-action="${name}">${label}</button>`
+          : `<span class="mock-btn">${label}</span>`;
+      }
+      function mockMarkup(b, type, interactive = false) {
+        const current = interactive ? state.detail : null;
+        let content;
+        if (type === 'ad') {
+          content = `<div class="mock-caption">赞助广告 · ${b.name}</div><div class="mock-inner">
+      <div class="cover product-right"><span class="cover-kicker">日常使用场景</span><h4>${b.hook}</h4><p>${b.reason}</p><span class="cover-product">${productArt(b, 'thumb')}</span></div>
+      <p>${b.lead}。从实际用法、商品规格到购买方式，快速找到适合你的选择。</p>
+      ${miniButton(b.hidden ? '查看选购清单' : '查看商品详情', 'to-article', interactive)}
+    </div>`;
+        } else if (type === 'article') {
+          content = `<div class="cover product-right"><span class="cover-kicker">选购指南 / ${niches[b.niche][0]}</span><h4>${b.lead}</h4><span class="cover-product">${productArt(b, 'thumb')}</span></div>
+      <div class="mock-inner"><div class="mock-kicker">选购前要看的 3 件事</div>${b.list.map((item, i) => `<div class="mock-line"><b>${i + 1}</b><span>${item}</span></div>`).join('')}
+      ${miniButton('查看规格与价格', 'to-buy', interactive)}</div>`;
+        } else if (type === 'buy') {
+          const subscription = current?.purchase !== 'single';
+          content = `<div class="mock-inner product-grid">${visual(b)}<div>
+      <div class="stars" aria-label="示例评分 4.9">★★★★★ <small>4.9 / 5</small></div><h4>${b.product}</h4>
+      <p>${b.reason} · ${amount(subscription ? b.price : b.regular)}</p>
+      ${choice('订阅立省 ' + Math.round((100 * (b.regular - b.price)) / b.regular) + '%', b.price, subscription, interactive, 'sub')}
+      ${choice('单次购买', b.regular, !subscription, interactive, 'single')}
+      ${miniButton('加入购物车 · ' + amount(subscription ? b.price : b.regular), 'add-product', interactive)}
+    </div></div>`;
+        } else if (type === 'bundle') {
+          const tier = current?.tier ?? 2;
+          const savings = [0, 10, 18];
+          const price =
+            Math.round(b.regular * tier * (1 - savings[tier - 1] / 100) * 100) /
+            100;
+          content = `<div class="mock-inner"><div class="mock-kicker">按件数选套组</div><h4>${b.product}</h4><p>用每件实付价比较各档位。</p>
+      <div class="mock-bundle">${savings
+        .map((sale, i) => {
+          const body = `<div class="mock-product-thumb">${productArt(b, 'thumb')}</div><b>${i + 1} 件</b><small>${sale ? '省 ' + sale + '%' : '原价'}</small><b>${amount(Math.round(b.regular * (1 - sale / 100) * 100) / 100)}/件</b>`;
+          return interactive
+            ? `<button class="mock-tier mock-clickable" type="button" data-detail-action="tier" data-tier="${i + 1}" aria-pressed="${i + 1 === tier}">${body}</button>`
+            : `<div class="mock-tier">${body}</div>`;
+        })
+        .join(
+          '',
+        )}</div>${miniButton('加入套组 · ' + amount(price), 'add-bundle', interactive)}</div>`;
+        } else if (type === 'cart') {
+          const price = current?.cartPrice ?? b.price;
+          const threshold = b.price + 20;
+          const extra = current?.extra ?? false;
+          const subtotal = price + (extra ? 22 : 0);
+          const remaining = Math.max(0, threshold - subtotal);
+          content = `<div class="mock-inner"><div class="mock-cart-head"><h4>购物车 · ${(current?.quantity ?? 1) + (extra ? 1 : 0)}</h4>${svg('bag')}</div>
+      <p>${remaining ? '再加 ' + amount(remaining) + ' 即可免邮' : '已达到免邮门槛'}</p>
+      <div class="mock-progress" role="progressbar" aria-label="免邮进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(Math.min(100, (subtotal / threshold) * 100))}"><span style="width:${Math.min(100, (subtotal / threshold) * 100)}%"></span></div>
+      <div class="mock-item"><div class="mock-product-thumb">${productArt(b, 'thumb')}</div><div class="item-copy"><b>${b.product}</b><em>数量 ${current?.quantity ?? 1}</em></div><strong>${amount(price)}</strong></div>
+      <div class="mock-upsell">适合一起购买</div>
+      <div class="mock-item"><div class="mock-product-thumb">${productArt(b, 'thumb')}</div><div class="item-copy"><b>${b.add}</b><em>推荐搭配</em></div><strong>${amount(22)}</strong></div>
+      ${miniButton(extra ? '移除推荐商品' : '加入推荐商品', 'extra', interactive)}
+      <p><strong>小计 ${amount(subtotal)}</strong></p>${miniButton('去结算', 'checkout', interactive)}</div>`;
+        } else if (type === 'compare') {
+          content = `<div class="mock-inner"><div class="mock-kicker">购买前对一对</div><h4>按场景选择合适的方案</h4>
+      <table class="mock-compare"><thead><tr><th scope="col">对比项</th><th scope="col">${b.mark}</th><th scope="col">基础款</th></tr></thead><tbody>
+        <tr><th scope="row">规格选项</th><td>多规格</td><td>单规格</td></tr><tr><th scope="row">组合购买</th><td>支持</td><td>视商品而定</td></tr>
+        <tr><th scope="row">购买起价</th><td>${amount(b.price)}</td><td>${amount(b.regular)}</td></tr>
+      </tbody></table>${miniButton('查看商品详情', 'to-buy', interactive)}</div>`;
+        } else {
+          const index = current?.review ?? 0;
+          const captions = [
+            '展示拆箱与商品实物',
+            '查看商品在日常场景中的用法',
+            '回顾规格选择与使用体验',
+          ];
+          content = `<div class="mock-inner"><div class="mock-kicker">买家体验 · 场景 ${String(index + 1).padStart(2, '0')}</div><h4>来看看买家怎么用</h4>
+      <div class="mock-video">${productArt(b)}${
+        interactive
+          ? `<button class="mock-play mock-clickable" type="button" data-detail-action="review-next" aria-label="预览下一帧买家场景">${svg('play')}</button>`
+          : `<span class="mock-play">${svg('play')}</span>`
+      }</div>
+      <p><strong>${captions[index]}</strong></p><div class="stars">★★★★★ <small>情景预览</small></div>
+      ${interactive ? `<div class="review-nav"><button type="button" data-detail-action="review-prev">${svg('back')}<span class="visually-hidden">上一个场景</span></button><button type="button" data-detail-action="review-next">${svg('arrow')}<span class="visually-hidden">下一个场景</span></button></div>` : ''}</div>`;
+        }
+        return `<div class="mock">${mockNav(b)}${content}</div>`;
+      }
+      function heroArtwork() {
+        return `<svg class="hero-art" viewBox="0 0 650 310" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <pattern id="hero-grid" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0v24" fill="none" stroke="#e0c0a4" stroke-opacity=".11"/></pattern>
+      <linearGradient id="hero-opacity"><stop offset="0" stop-color="white" stop-opacity="0"/><stop offset=".24" stop-color="white"/><stop offset=".95" stop-color="white" stop-opacity=".8"/><stop offset="1" stop-color="white" stop-opacity=".3"/></linearGradient>
+      <mask id="hero-mask"><path d="M0 0h650v310H0z" fill="url(#hero-opacity)"/></mask>
+      <linearGradient id="hero-tile" x1="0" x2="1" y2="1"><stop stop-color="#383329"/><stop offset="1" stop-color="#22211a"/></linearGradient>
+      <linearGradient id="hero-warm" x1="0" x2="1" y2="1"><stop stop-color="#bc5735"/><stop offset="1" stop-color="#44291e"/></linearGradient>
+      <radialGradient id="hero-halo"><stop stop-color="#ff6b3a" stop-opacity=".24"/><stop offset="1" stop-color="#ff6b3a" stop-opacity="0"/></radialGradient>
+      <filter id="node-glow" x="-100%" width="300%" y="-100%" height="300%"><feGaussianBlur stdDeviation="3.5"/></filter>
+    </defs>
+    <g mask="url(#hero-mask)">
+      <path d="M0 0h650v310H0z" fill="url(#hero-grid)"/>
+      <circle cx="395" cy="151" r="181" fill="url(#hero-halo)"/>
+      <g stroke="#b38b6b" fill="none" stroke-opacity=".18"><circle cx="381" cy="155" r="74"/><circle cx="381" cy="155" r="111"/><circle cx="381" cy="155" r="148"/><circle cx="381" cy="155" r="184"/><path d="M381 0v310M142 155h482" stroke-dasharray="3 5"/></g>
+      <path class="route" d="M35 207h83q15 0 15-15v-39q0-15 15-15h53m62 0h27q14 0 14 14v40q0 12 12 12h21m60 0h21q13 0 13-13v-65q0-11 13-11h16m65 0h23q14 0 14 14v55q0 14 14 14h26q12 0 12-12v-27h39" fill="none" stroke="#f99169" stroke-width="1.4"/>
+      <path d="M124 226h56m36-145V61h87m65 187v22h66m81-204h54v36" fill="none" stroke="#93735a" stroke-opacity=".65" stroke-dasharray="2 4"/>
+      <g fill="#ff754b"><circle cx="134" cy="174" r="8" opacity=".75" filter="url(#node-glow)"/><circle cx="304" cy="170" r="6" opacity=".75" filter="url(#node-glow)"/><circle cx="430" cy="163" r="8" opacity=".75" filter="url(#node-glow)"/><circle cx="562" cy="154" r="8" opacity=".75" filter="url(#node-glow)"/><circle cx="134" cy="174" r="2.8"/><circle cx="304" cy="170" r="2.4"/><circle cx="430" cy="163" r="2.8"/><circle cx="562" cy="154" r="2.8"/></g>
+      ${[
+        [192, 97, '01', '社媒广告', 'out', false],
+        [328, 163, '02', '广告软文', 'doc', false],
+        [452, 74, '03', '商详购买', 'bag', true],
+        [537, 177, '04', '购物车', 'grid', false],
+      ]
+        .map(([x, y, n, label, glyph, active], i) => {
+          const tx = i === 3 ? x : x + 8;
+          return `<g transform="translate(${tx} ${y})"><rect x="4" y="6" width="66" height="67" rx="10" fill="#100b0999"/><rect width="66" height="67" rx="10" fill="url(#hero-${active ? 'warm' : 'tile'})" stroke="${active ? '#ff8b5f' : '#6c5545'}"/><path d="M8 23H58" stroke="${active ? '#ffaf8955' : '#bc977148'}"/><text x="9" y="16" font-family="monospace" font-size="9" fill="${active ? '#ffe4d2' : '#c9a58b'}">${n}</text><circle cx="55" cy="12" r="2" fill="${active ? '#ffd5bb' : '#ec956c'}"/><use href="#i-${glyph}" x="22" y="31" width="22" height="22" fill="none" stroke="${active ? '#fff1e2' : '#e7bc9e'}" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/><text x="33" y="84" text-anchor="middle" font-size="10" font-weight="600" letter-spacing="1" fill="${active ? '#ffd0b7' : '#c7ad94'}">${label}</text></g>`;
+        })
+        .join('')}
+    </g>
+  </svg>`;
+      }
+      function flowHero() {
+        return `<section class="hero" aria-labelledby="hero-title">
+    ${heroArtwork()}
+    <div class="hero-copy">
+      <div class="eyebrow">跨境 DTC 竞品情报库</div>
+      <h1 id="hero-title">拆解赢家的<span>每一步转化。</span></h1>
+      <p>从广告钩子到购物车，查打法、拆页面、做成可复用的 Shopify 组件。</p>
+      <div class="hero-actions">${button('浏览精选漏斗', 'browse', 'arrow', 'primary')}<button type="button" data-view="mcp" class="btn quiet">${svg('plug', 'sm')}连接 MCP</button></div>
+    </div>
+  </section>`;
+      }
+      function secondaryHero(title, label, description, icon) {
+        return `<section class="secondary-hero" aria-labelledby="hero-title"><div><div class="eyebrow">${label}</div><h1 id="hero-title">${title}</h1><p>${description}</p></div><div class="secondary-mark">${svg(icon)}</div></section>`;
+      }
+      function cardVisual(b, type) {
+        if (state.device === 'desktop') {
+          return `<div class="desktop-frame"><div class="browserbar"><i></i><i></i><i></i><span>${b.domain}</span></div>${mockMarkup(b, type ?? 'buy')}</div>`;
+        }
+        if (type)
+          return `<div class="section-preview">${mockMarkup(b, type)}</div>`;
+        const screens = b.hidden
+          ? ['article', 'buy']
+          : ['buy', b.types.includes('bundle') ? 'bundle' : 'cart'];
+        return `<div class="devices">${screens.map((screen) => `<div class="phone">${mockMarkup(b, screen)}</div>`).join('')}</div><span class="device-link">${svg('arrow')}</span>`;
+      }
+      function card(b, section) {
+        const key = section?.id ?? b.id;
+        const label = section ? modules[section.type].name : b.name;
+        const subtitle = section
+          ? `${b.name} · ${niches[b.niche][0]}`
+          : `${niches[b.niche][0]} · ${b.title}`;
+        const saved = state.bookmarks.has(key);
+        return `<article class="flow-card" style="${styleBrand(b)}">
+    <button type="button" class="flow-hit" data-action="detail" data-id="${key}" aria-label="查看 ${label}${section ? ' · ' + b.name : ' 漏斗'}"></button>
+      <div class="card-art" aria-hidden="true">
+        <span class="art-label">${svg(section ? modules[section.type].icon : 'flow', 'sm')}${section ? modules[section.type].term : b.hidden ? '含隐藏落地页' : '四步转化路径'}</span>
+        <span class="nodes"><i></i><b></b><i></i><b></b><i></i><b></b><i></i></span>
+        ${cardVisual(b, section?.type)}
+      </div>
+      <div class="flow-body">
+        <div class="brand-row"><div class="brand-avatar ${b.mark.length > 3 ? 'long' : ''}">${b.mark}</div><div><h3>${label}</h3><p>${subtitle}</p></div></div>
+        <div class="flow-meta"><span class="metric">${svg('flame', 'sm')}<b>${b.meta}</b> Meta 在投</span><span class="metric">${svg('eye', 'sm')}<b>${compact(b.visits)}</b> 月访问</span><span class="metric">${svg('clock', 'sm')}<b>${b.days}</b> 天</span></div>
+      </div>
+    <button type="button" class="bookmark" data-action="bookmark" data-id="${key}" aria-label="${saved ? '取消收藏' : '收藏'} ${label}" aria-pressed="${saved}" title="${saved ? '取消收藏' : '收藏'}">${svg('save', 'sm')}</button>
+  </article>`;
+      }
+      const numFilters = () =>
+        Number(state.niche !== 'all') + state.types.size + state.signals.size;
+      const isCatalog = () => ['flows', 'sections'].includes(state.view);
+      function filterControl(kind, value, label, glyph, count) {
+        return `<button class="side-option" type="button" data-action="${kind}" data-value="${value}" aria-pressed="${state[kind] === value}">${svg(glyph, 'sm')}<span>${label}</span><span class="qty">${count}</span></button>`;
+      }
+      function sideGroup(id, label, content) {
+        return `<details class="side-group" data-group="${id}" ${state.groups[id] ? 'open' : ''}><summary>${label}${svg('chevron', 'sm')}</summary>${content}</details>`;
+      }
+      function renderSidebar() {
+        if (!isCatalog()) return;
+        const catalog =
+          state.view === 'flows'
+            ? brands
+            : sectionRecords.map((item) => item.brand);
+        sidebar.innerHTML = `<div class="side-head"><span>${svg('filter', 'sm')}案例筛选</span>${iconButton('收起筛选', 'filters', 'panel')}</div>
+    ${sideGroup(
+      'niches',
+      '垂直赛道',
+      filterControl('niche', 'all', '全部赛道', 'grid', catalog.length) +
+        Object.entries(niches)
+          .map(([key, n]) =>
+            filterControl(
+              'niche',
+              key,
+              n[0],
+              n[1],
+              catalog.filter((b) => b.niche === key).length,
+            ),
+          )
+          .join(''),
+    )}
+    ${sideGroup(
+      'types',
+      '页面与模块' + (state.types.size ? ' · ' + state.types.size : ''),
+      Object.entries(modules)
+        .map(
+          ([key, m]) =>
+            `<label class="side-option"><input type="checkbox" data-filter="types" value="${key}" ${state.types.has(key) ? 'checked' : ''}><span>${m.name}</span></label>`,
+        )
+        .join(''),
+    )}
+    ${sideGroup(
+      'signals',
+      '商业验证信号',
+      Object.entries(signs)
+        .map(
+          ([key, s]) =>
+            `<label class="signal"><span>${escapeHTML(s[0])}</span><input type="checkbox" role="switch" data-filter="signals" value="${key}" ${state.signals.has(key) ? 'checked' : ''}></label>`,
+        )
+        .join(''),
+    )}
+    <div class="side-group"><div class="group-label">预览设备</div>${deviceControls()}</div>
+    <div class="side-footer"><button type="button" class="side-note" data-view="mcp"><span>${svg('plug', 'sm')} 接入你的 Agent</span>${svg('arrow', 'sm')}</button></div>`;
+      }
+      function deviceControls() {
+        return `<div class="seg" role="group" aria-label="预览设备">
+    <button type="button" data-action="device" data-value="mobile" aria-label="移动端优先，演示占比 82%" aria-pressed="${state.device === 'mobile'}">${svg('mobile', 'sm')}移动端 <em>82%</em></button>
+    <button type="button" data-action="device" data-value="desktop" aria-pressed="${state.device === 'desktop'}">${svg('desktop', 'sm')}桌面端</button>
+  </div>`;
+      }
+      function termsMatch(text) {
+        const normalized = text.toLowerCase();
+        return state.search
+          .trim()
+          .toLowerCase()
+          .split(/\s+/)
+          .every((term) => normalized.includes(term));
+      }
+      function brandText(b, types = b.types) {
+        return [
+          b.name,
+          b.mark,
+          b.domain,
+          niches[b.niche][0],
+          niches[b.niche][2],
+          b.title,
+          b.product,
+          b.hook,
+          b.theme,
+          ...b.apps,
+          ...types.flatMap((key) => [
+            modules[key].name,
+            modules[key].term,
+            modules[key].desc,
+          ]),
+          b.hidden && types.includes('article')
+            ? '隐藏广告落地页 Hidden LP Listicle 软文页'
+            : '',
+          types.includes('buy') ? 'Subscribe & Save 订阅折扣' : '',
+        ].join(' ');
+      }
+      function searchSummary() {
+        if (!state.search.trim() || state.view === 'mcp') return '';
+        const counts = {
+          flows: brands.filter((b) => termsMatch(brandText(b))).length,
+          sections: sectionRecords.filter((s) =>
+            termsMatch(brandText(s.brand, [s.type])),
+          ).length,
+          skills: skills.filter(matchesSkill).length,
+        };
+        return `<div class="controls-row" aria-label="全局搜索结果">
+    <span class="tag">搜索「${escapeHTML(state.search.trim())}」</span>
+    ${Object.entries({ flows: '漏斗', sections: '切片', skills: 'Skills' })
+      .map(
+        ([key, label]) =>
+          `<button type="button" class="chip" data-view="${key}" aria-pressed="${key === state.view}">${label} ${counts[key]}</button>`,
+      )
+      .join('')}
+  </div>`;
+      }
+      function matchesCatalog(b, type = null) {
+        return (
+          (!state.savedOnly ||
+            state.bookmarks.has(type ? b.id + '-' + type : b.id)) &&
+          (state.niche === 'all' || b.niche === state.niche) &&
+          (!state.types.size ||
+            (type
+              ? state.types.has(type)
+              : b.types.some((item) => state.types.has(item)))) &&
+          [...state.signals].every((key) => signs[key][1](b)) &&
+          termsMatch(brandText(b, type ? [type] : b.types))
+        );
+      }
+      function catalogItems() {
+        const items =
+          state.view === 'sections'
+            ? sectionRecords
+            : brands.map((b) => ({ id: b.id, brand: b, type: null }));
+        const filtered = items.filter((item) =>
+          matchesCatalog(item.brand, item.type),
+        );
+        if (state.sort !== 'featured')
+          filtered.sort((a, b) => b.brand[state.sort] - a.brand[state.sort]);
+        return filtered;
+      }
+      function emptyMarkup(title, description, reset = true) {
+        return `<div class="empty"><div>${svg('search', 'lg')}<h3>${title}</h3><p>${description}</p>${reset ? button('清除当前条件', 'reset-all') : ''}</div></div>`;
+      }
+      function renderCatalog() {
+        const isFlows = state.view === 'flows';
+        const items = catalogItems();
+        const title = state.savedOnly
+          ? '已收藏的' + (isFlows ? '漏斗' : '切片')
+          : isFlows
+            ? '精选漏斗'
+            : '高转化切片';
+        const units = isFlows ? '个品牌路径' : '个转化模块';
+        main.innerHTML = `${isFlows && !state.savedOnly && !state.search.trim() ? flowHero() : ''}
+    <section aria-labelledby="workspace-title">
+      <div class="workspace-head" id="workspace">
+        <div><div class="workspace-title"><${isFlows && !state.savedOnly && !state.search.trim() ? 'h2' : 'h1'} id="workspace-title" tabindex="-1">${title}</${isFlows && !state.savedOnly && !state.search.trim() ? 'h2' : 'h1'}>${tag('演示样本')}</div>
+        <p>${items.length} ${units} · ${isFlows ? '按阶段查看广告、商详与购物车' : '按转化任务查看可复用的页面模块'}</p></div>
+        <div class="workspace-tools">
+          ${iconButton('打开或收起筛选', 'filters', 'filter', `aria-controls="sidebar" aria-expanded="${mobileLayout.matches ? state.mobileFilters : !state.collapsed}" id="filter-trigger"`)}
+          ${deviceControls()}
+          <label class="sort"><span class="visually-hidden">排序</span><select id="sort">
+            ${[
+              ['featured', '精选排序'],
+              ['meta', 'Meta 在投最多'],
+              ['visits', '月访问量最高'],
+              ['days', '投放时间最长'],
+            ]
+              .map(
+                ([k, l]) =>
+                  `<option value="${k}" ${k === state.sort ? 'selected' : ''}>${l}</option>`,
+              )
+              .join('')}
+          </select>${svg('chevron', 'sm')}</label>
+        </div>
+      </div>
+      ${searchSummary()}
+      ${
+        !isFlows
+          ? `<div class="controls-row" aria-label="模块类型">
+        <button type="button" class="chip" data-action="clear-types" aria-pressed="${state.types.size === 0}">全部切片</button>
+        ${Object.entries(modules)
+          .map(
+            ([key, m]) =>
+              `<button type="button" class="chip" data-action="chip-type" data-value="${key}" aria-pressed="${state.types.has(key)}">${m.name}</button>`,
+          )
+          .join('')}
+      </div>`
+          : ''
+      }
+      ${numFilters() || state.savedOnly ? `<div class="controls-row">${state.niche !== 'all' ? tag(niches[state.niche][0], 'accent') : ''}${[...state.types].map((k) => tag(modules[k].name, 'accent')).join('')}${[...state.signals].map((k) => tag(escapeHTML(signs[k][0]), 'green')).join('')}${state.savedOnly ? tag('仅看收藏') : ''}<button type="button" class="clear-link" data-action="reset-filters">清除筛选</button></div>` : ''}
+      ${items.length ? `<div class="card-grid">${items.map((item) => card(item.brand, item.type ? item : null)).join('')}</div>` : emptyMarkup(state.savedOnly && !state.bookmarks.size ? '收藏夹还是空的' : '未找到匹配的案例', state.savedOnly && !state.bookmarks.size ? '在卡片上点选书签，即可在这里回看。' : '可缩小搜索词范围，或调整赛道、模块和验证信号。')}
+    </section>
+    ${footer('案例与投放信号为离线演示样本')}`;
+        $('#result-status').textContent = `${items.length} ${units}`;
+      }
+      function skillCard(s) {
+        const b = brandById(s.brand);
+        return `<article class="skill-card" style="${styleBrand(b)}">
+    <div class="skill-preview" aria-hidden="true"><div class="file-label">${svg('doc')}SKILL.md <span> / </span> ${modules[s.type].term}</div><div class="section-preview">${mockMarkup(b, s.type)}</div></div>
+    <div class="skill-info"><div><h3>${s.title}</h3><p>${s.deliver}</p></div>${tag(s.pro ? 'Pro' : '免费', s.pro ? 'accent' : 'green')}</div>
+    <div class="skill-client-list">Claude Code · Cursor · Codex · Antigravity</div>
+    <div class="skill-actions"><span title="示例安装次数">${svg('download', 'sm')}${s.installs.toLocaleString('zh-CN')} 次安装</span>
+      <div class="toolbar-group">${button('SKILL.md', 'skill', 'doc', 'quiet', `data-id="${s.id}"`)}${button('安装', 'skill-install', 'terminal', '', `data-id="${s.id}"`)}</div></div>
+  </article>`;
+      }
+      function matchesSkill(s) {
+        return termsMatch(
+          `${s.title} ${s.deliver} ${s.pro ? 'Pro' : '免费 Free'} SKILL.md Shopify Liquid Cursor Codex Claude Code Antigravity ${brandText(brandById(s.brand), [s.type])}`,
+        );
+      }
+      function renderSkills() {
+        const items = skills.filter(matchesSkill);
+        main.innerHTML = `${secondaryHero('复刻 Skills 市场', 'SHOPIFY · AGENT SKILLS', '查看产出样式，预览 SKILL.md，再将组件蓝图装进你的开发工具。', 'terminal')}
+    <section aria-labelledby="workspace-title"><div class="workspace-head" id="workspace"><div><div class="workspace-title"><h2 id="workspace-title" tabindex="-1">组件蓝图</h2>${tag('演示样本')}</div><p>${items.length} 个 Skill · 支持 4 种客户端</p></div></div>
+    ${searchSummary()} ${items.length ? `<div class="card-grid">${items.map(skillCard).join('')}</div>` : emptyMarkup('未找到匹配的 Skill', '试试搜索模块名称、品牌或插件。')}</section>
+    ${footer('安装次数与权益分类为示例。页面内的 Skill 可直接导出。')}`;
+        $('#result-status').textContent = items.length + ' 个 Skill';
+      }
+      const plans = [
+        {
+          id: 'free',
+          name: '免费体验',
+          desc: '用 zsh 命令安装首个 Skill。',
+          price: '¥0',
+          unit: ' / 免费',
+          items: ['浏览公开案例', '免费 Skill 下载', '生成 MCP 接入配置'],
+          action: '浏览免费 Skill',
+        },
+        {
+          id: 'pro',
+          name: 'Pro 订阅',
+          desc: '适合持续迭代的独立站团队。',
+          price: '¥49.9',
+          year: '¥499',
+          unit: ' / 月',
+          items: ['完整漏斗与模块库', 'Pro 组件蓝图', '品牌技术栈与 MCP 调用'],
+          action: '查看 Pro 权益',
+        },
+        {
+          id: 'founder',
+          name: '创始终身卡',
+          desc: '一次购买，长期使用个人席位。',
+          price: '¥1,299',
+          unit: ' / 一次性',
+          items: ['个人 Pro 权益', '后续个人版蓝图更新', '单人使用授权'],
+          action: '查看终身权益',
+        },
+        {
+          id: 'agency',
+          name: 'Agency 商业授权',
+          desc: '面向服务商、代运营与工作室。',
+          price: '¥3,999',
+          unit: ' / 年',
+          items: ['Pro 全部权益', '五个成员席位', '客户项目使用许可'],
+          action: '查看授权范围',
+        },
+      ];
+      function clientTabs(action, selected) {
+        return `<div class="tabs" role="group" aria-label="选择客户端">${Object.entries(
+          clients,
+        )
+          .map(
+            ([key, c]) =>
+              `<button type="button" data-action="${action}" data-client="${key}" aria-pressed="${selected === key}">${c.name}</button>`,
+          )
+          .join('')}</div>`;
+      }
+      function codeBlock(title, content, copyAction, copyLabel = '复制') {
+        return `<div class="code-block"><div class="code-head"><span>${escapeHTML(title)}</span>${button(copyLabel, copyAction, 'copy', 'quiet')}</div><pre tabindex="0"><code>${escapeHTML(content)}</code></pre></div>`;
+      }
+      function footer(note) {
+        return `<footer class="list-foot"><span>${note}</span><button type="button" data-action="top">${svg('up', 'sm')}回到顶部</button></footer>`;
+      }
+      function endpointValid() {
+        if (!state.endpoint.trim()) return true;
+        try {
+          const parsed = new URL(state.endpoint.trim());
+          return (
+            ['https:', 'http:'].includes(parsed.protocol) &&
+            !parsed.username &&
+            !parsed.password &&
+            !parsed.hash
+          );
+        } catch {
+          return false;
+        }
+      }
+      const shellQuote = (value) => "'" + value.replaceAll("'", `'"'"'`) + "'";
+      function configuration() {
+        const url =
+          endpointValid() && state.endpoint.trim()
+            ? state.endpoint.trim()
+            : '<MCP_ENDPOINT>';
+        if (state.client === 'codex')
+          return `[mcp_servers.dtcvault]\nurl = ${JSON.stringify(url)}`;
+        if (state.client === 'claude')
+          return `claude mcp add --transport http --scope project dtcvault ${shellQuote(url)}`;
+        const key = state.client === 'antigravity' ? 'serverUrl' : 'url';
+        return JSON.stringify(
+          { mcpServers: { dtcvault: { [key]: url } } },
+          null,
+          2,
+        );
+      }
+      function configMarkup() {
+        const c = clients[state.client];
+        return `${clientTabs('mcp-client', state.client)}
+    <label class="field">服务端地址<input id="endpoint" type="url" value="${escapeHTML(state.endpoint)}" placeholder="https://你的服务域名/mcp" autocomplete="off" spellcheck="false" aria-describedby="endpoint-message" aria-invalid="${!endpointValid()}"></label>
+    <div class="input-message" id="endpoint-message"></div>
+    ${codeBlock(state.client === 'claude' ? 'zsh · 项目级配置' : c.file, configuration(), 'copy-config', '复制配置')}`;
+      }
+      function updateConfig() {
+        if (state.view !== 'mcp') return;
+        const valid = endpointValid();
+        $('#endpoint').setAttribute('aria-invalid', String(!valid));
+        $('#endpoint-message').classList.toggle('error', !valid);
+        $('#endpoint-message').textContent = !valid
+          ? '请输入完整的 HTTP 或 HTTPS 地址，不含账号、密码或片段。'
+          : state.endpoint.trim()
+            ? '已将地址写入下方配置。'
+            : '填入自有 Streamable HTTP 地址，或先复制带占位符的模板。';
+        $('[data-action="copy-config"]').disabled = !valid;
+        $('#mcp-config code').textContent = configuration();
+      }
+      function renderMCP() {
+        main.innerHTML = `${secondaryHero('把竞品参考带进你的 Agent', 'MCP 接入与定价', '生成客户端配置，在项目里调用自己的竞品情报服务。', 'plug')}
+    <section aria-labelledby="connection-title"><div class="workspace-head" id="workspace"><div><h2 id="connection-title" tabindex="-1">连接 MCP</h2><p>使用自有 Streamable HTTP 服务端。</p></div></div>
+    <div class="config-layout"><div id="mcp-config" class="panel">${configMarkup()}</div>
+    <div class="panel"><h3>接入步骤</h3><ol class="setup-list"><li>选择编辑器并填入服务端地址。</li><li>${clients[state.client].guide}</li><li>连接成功后，在 Agent 中列出服务端提供的工具，再粘贴案例详情里的分析指令。</li></ol><p>此页面离线生成配置。连接状态由你的客户端报告。</p></div></div></section>
+    <section aria-labelledby="pricing-title"><div class="workspace-head"><div><div class="workspace-title"><h2 id="pricing-title">方案定价</h2>${tag('示例价格')}</div><p>金额为人民币。可预览方案权益与账期。</p></div>
+    <div class="seg" role="group" aria-label="Pro 订阅账期"><button type="button" data-action="billing" data-value="monthly" aria-pressed="${state.billing === 'monthly'}">按月</button><button type="button" data-action="billing" data-value="yearly" aria-pressed="${state.billing === 'yearly'}">按年 <em>省 17%</em></button></div></div>
+    <div class="pricing-grid">${plans
+      .map((p) => {
+        const yearly = p.id === 'pro' && state.billing === 'yearly';
+        return `<article class="panel price-card ${p.id === 'pro' ? 'featured' : ''}"><h3>${p.name}</h3>
+        <div class="amount">${yearly ? p.year : p.price}<span>${yearly ? ' / 年' : p.unit}</span></div>
+        <p>${p.desc}</p><ul>${p.items.map((item) => `<li>${svg('check', 'sm')}${item}</li>`).join('')}</ul>
+        ${button(p.action, 'plan', 'arrow', p.id === 'pro' ? 'primary' : '', `data-id="${p.id}"`)}</article>`;
+      })
+      .join('')}</div></section>${footer('示例权益与价格仅用于界面预览')}`;
+        updateConfig();
+      }
+      const skillSpecs = {
+        buy: [
+          '优先复用主题商品表单。将 variant ID、selling_plan 和数量写入同一个加购请求。',
+          '选择单次购买或订阅时，从商品数据重新计算到手价、周期与按钮文案。',
+          '检查无销售计划、缺货、不同货币、快速切换变体和加购失败时的界面。',
+        ],
+        bundle: [
+          '在区块 schema 中暴露套组件数、文案、变体来源与推荐档。',
+          '折扣由 Shopify 的折扣配置、应用或 Functions 执行。前端以实际可结算价格展示各档位。',
+          '检查多变体、库存不足、折扣叠加、价格舍入和加购失败。',
+        ],
+        compare: [
+          '为每条对比项提供可编辑的指标、单位、来源和说明。',
+          '使用语义化表格与行列标题，保留移动端的对比对象名称。',
+          '检查长文本、隐藏行、横向滚动和键盘焦点。',
+        ],
+        article: [
+          '按广告承诺、入选标准、对比证据和购买入口组织可编辑区块。',
+          '使用主题路由生成商品链接，保留投放归因参数。',
+          '核查广告与商详的文案、价格和优惠一致，检查移动端首屏和滚动后的购买入口。',
+        ],
+        cart: [
+          '复用当前主题购物车渲染机制，以 Shopify 返回的小计、店铺币种和免邮门槛更新进度。',
+          '推荐商品沿用库存与币种校验。合并并发更新，保留键盘可达的结算入口。',
+          '检查免邮达标、减少数量、移除推荐品、空车和网络失败。',
+        ],
+        ugc: [
+          '用可编辑区块配置买家视频、封面、字幕、评价与关联商品。',
+          '默认不自动播放，支持键盘切换和暂停，给视频提供字幕或等效文字。',
+          '检查无视频回退、长字幕、窄屏、键盘操作和减弱动效偏好。',
+        ],
+      };
+      function skillDocument(s, b) {
+        const module = modules[s.type];
+        return `---
+name: ${s.id}
+description: 为 Shopify Online Store 2.0 创建可编辑的${module.name}。当项目需要${s.deliver}时使用。
+---
+
+# ${s.title}
+
+参考 ${b.name} 案例的交互模式。沿用当前店铺的资产、价格与品牌规范。
+
+## 输入
+
+- 当前 Shopify 主题、目标商品或集合，以及商店币种与市场。
+- 商家确认的商品素材、购买条件和促销规则。
+- 先读取已有区块、价格格式化逻辑、加购接口和最窄屏幕样式。
+
+## 实施
+
+${skillSpecs[s.type].map((line, i) => `${i + 1}. ${line}`).join('\n')}
+
+## 交付
+
+- Liquid 区块、可编辑的 schema 与区块作用域内的 CSS。
+- 必要的原生 JavaScript，沿用主题已有组件、价格与库存状态。
+- 测试记录应包含实际预览步骤、移动端表现与尚待商家提供的信息。
+`;
+      }
+      function installCommand(s, b, client) {
+        const dir = `${clients[client].skill}/${s.id}`;
+        return `(
+  set -eC
+  mkdir -p "${dir}"
+  cat > "${dir}/SKILL.md" <<'DTCVAULT_SKILL'
+${skillDocument(s, b).trimEnd()}
+DTCVAULT_SKILL
+  printf '%s\\n' 'Skill 已安装到 ${dir}'
+)`;
+      }
+      function openDialog(d) {
+        state.detail = d;
+        renderDialog();
+        if (!detail.open) {
+          detail.showModal();
+          requestAnimationFrame(() =>
+            $('#dialog-close', detail)?.focus({ preventScroll: true }),
+          );
+        }
+      }
+      function openCase(id) {
+        const section = sectionRecords.find((item) => item.id === id);
+        const b = section?.brand ?? brandById(id);
+        if (!b) return;
+        openDialog({
+          kind: 'case',
+          b,
+          section,
+          id,
+          step: section ? (typeStep[section.type] ?? 2) : 0,
+          showSection: !!section,
+          purchase: 'sub',
+          tier: 2,
+          extra: false,
+          quantity: 1,
+          review: 0,
+        });
+      }
+      function dialogHeader(title, eyebrow, buttons = '') {
+        return `<header class="dialog-head"><div><div class="eyebrow">${eyebrow}</div><h2 id="dialog-title">${title}</h2></div><div class="dialog-actions">${buttons}${iconButton('关闭详情', 'close-dialog', 'close', 'id="dialog-close"')}</div></header>`;
+      }
+      function caseMarkup(d) {
+        const { b, section, step } = d;
+        const s = steps[step];
+        const isExtraSection =
+          d.showSection && section && !(section.type in typeStep);
+        const screen = isExtraSection
+          ? section.type
+          : step === 1 && !b.hidden
+            ? 'article'
+            : ['ad', 'article', 'buy', 'cart'][step];
+        const title = isExtraSection ? modules[screen].name : s.title;
+        const label = isExtraSection ? modules[screen].term : s.name;
+        const description = isExtraSection
+          ? modules[screen].desc
+          : step === 1 && !b.hidden
+            ? '用清单页作为可选对照。此演示品牌的广告默认直达商品页。'
+            : s.body;
+        const saved = state.bookmarks.has(d.id);
+        return `${dialogHeader(
+          b.name + (section ? ' · ' + modules[section.type].name : ''),
+          niches[b.niche][0] + ' / 漏斗情报',
+          iconButton(
+            saved ? '取消收藏' : '收藏',
+            'bookmark',
+            'save',
+            `data-id="${d.id}" aria-pressed="${saved}"`,
+          ),
+        )}
+    <div class="dialog-main">
+      <div class="stepper" role="group" aria-label="四步转化路径">
+        ${steps.map((item, index) => `<button type="button" data-action="step" data-step="${index}" aria-pressed="${!isExtraSection && index === step}"><span>0${index + 1}</span>${index === 1 && !b.hidden ? '清单式软文（参考）' : item.name}</button>`).join('')}
+      </div>
+      ${section && !(section.type in typeStep) && !isExtraSection ? `<div class="controls-row">${button('回到' + modules[section.type].name, 'section-preview', 'grid', 'quiet')}</div>` : ''}
+      <div class="detail-preview">
+        <div class="detail-art" style="${styleBrand(b)}"><div class="demo-frame ${state.device === 'desktop' ? 'desktop-demo' : ''}">
+          ${state.device === 'desktop' ? '<div class="browserbar"><i></i><i></i><i></i><span>' + b.domain + '</span></div>' : ''}${mockMarkup(b, screen, true)}</div></div>
+        <div class="panel detail-note">${tag(label, 'accent')}<h3>${title}</h3><p>${description}</p>
+          <div class="number-note">${isExtraSection ? '<strong class="result-text">建议观察指标</strong><p>' + { bundle: '套组成交占比与每单件数', compare: '对比表点击后加购率', ugc: '播放完成率与商详加购率' }[screen] + '</p>' : `<strong>${s.delta}</strong><p>${s.metric} · 示例相对提升</p><p>${s.compare}</p>`}</div></div>
+      </div>
+      <section class="intel" aria-label="店铺情报与技术栈"><h3>店铺情报与技术栈</h3>
+        <div class="stat-grid">${[
+          ['预估月访问量', compact(b.visits)],
+          ['Meta / TikTok 在投', b.meta + ' / ' + b.tiktok],
+          ['连续投放', b.days + ' 天'],
+          ['估算客单价', amount(b.aov)],
+        ]
+          .map(
+            ([key, value]) =>
+              `<div class="stat"><small>${key}</small><strong>${value}</strong></div>`,
+          )
+          .join('')}</div>
+        <div class="panel tech"><div class="tech-row"><strong>Shopify 主题</strong>${tag(b.theme)}</div>
+          <div class="tech-row"><strong>示例应用栈</strong>${b.apps.map((a) => tag(a)).join('')}</div>
+          <div class="tech-row"><strong>品牌色样</strong>${b.palette.map((color) => `<span class="swatch" role="img" aria-label="色值 ${color}" title="${color}" style="background:${color}"></span>`).join('')}</div></div>
+        <p class="detail-notice">样本页面、投放数据、工具栈与提升幅度为模拟示例。</p>
+      </section>
+    </div>
+    <footer class="dialog-foot">${button('一键复制 MCP 调用指令', 'copy-case', 'copy')}${button('生成同款 Shopify Liquid 组件 Skill', 'generate', 'spark', 'primary')}</footer>`;
+      }
+      function selectedSkill(d) {
+        if (d.kind === 'skill') return d.s;
+        const type = d.showSection
+          ? d.section.type
+          : ['article', 'article', 'buy', 'cart'][d.step];
+        return {
+          id: `${d.b.id}-${{ article: 'advertorial', buy: 'buy-box', cart: 'upsell-cart', bundle: 'tiered-bundle', compare: 'comparison-table', ugc: 'ugc-carousel' }[type]}`,
+          title: d.b.name + ' · ' + modules[type].name,
+          brand: d.b.id,
+          type,
+          deliver: modules[type].desc,
+        };
+      }
+      function skillDialog(d) {
+        const b = brandById(d.s.brand);
+        const s = d.s;
+        const isInstall = d.tab === 'install';
+        const client = clients[d.client];
+        return `${dialogHeader(s.title, d.parent ? '生成的组件蓝图' : '复刻 Skills 市场', d.parent ? iconButton('返回案例', 'detail-back', 'back') : '')}
+    <div class="dialog-main skill-modal">
+      <div class="tag-row">${tag(modules[s.type].term)}${s.pro !== undefined ? tag(s.pro ? 'Pro' : '免费', s.pro ? 'accent' : 'green') : ''}${tag('Shopify Online Store 2.0')}</div>
+      <div class="detail-preview"><div class="detail-art" style="${styleBrand(b)}"><div class="demo-frame">${mockMarkup(b, s.type)}</div></div>
+      <div class="panel detail-note">${tag('产出预览', 'accent')}<h3>${modules[s.type].name}</h3><p>${s.deliver}</p><p>参考 ${b.name} 的交互模式。安装到工作区后，让 Agent 按你自己的主题和商品数据实现。</p></div></div>
+      <div class="seg" role="group" aria-label="查看 Skill"><button type="button" data-action="skill-tab" data-value="md" aria-pressed="${!isInstall}">SKILL.md</button><button type="button" data-action="skill-tab" data-value="install" aria-pressed="${isInstall}">安装命令</button></div>
+      ${
+        isInstall
+          ? `<div style="margin-top:13px">${clientTabs('skill-client', d.client)}</div><p class="detail-notice">在项目根目录运行这条 zsh 命令。已有同名 SKILL.md 时会保留原文件。</p>
+        ${codeBlock(client.skill + '/' + s.id + '/SKILL.md', installCommand(s, b, d.client), 'copy-install', '复制安装命令')}`
+          : codeBlock(
+              'SKILL.md',
+              skillDocument(s, b),
+              'copy-skill',
+              '复制 SKILL.md',
+            )
+      }
+    </div>
+    <footer class="dialog-foot">${button('下载 SKILL.md', 'download-skill', 'download')}${button(isInstall ? '复制安装命令' : '查看安装命令', isInstall ? 'copy-install' : 'skill-tab', 'terminal', 'primary', isInstall ? '' : 'data-value="install"')}</footer>`;
+      }
+      function planDialog(p) {
+        return `${dialogHeader(p.name, '示例方案')}
+    <div class="dialog-main"><div class="panel"><h3>方案权益</h3><p>${p.desc}</p><ol class="setup-list">${p.items.map((item) => `<li>${item}</li>`).join('')}</ol><p>当前为离线演示，可在 Skills 市场预览和导出示例组件蓝图。</p></div></div>
+    <footer class="dialog-foot"><button type="button" class="btn primary" data-view="skills">${svg('terminal', 'sm')}浏览 Skills</button></footer>`;
+      }
+      function manualDialog(d) {
+        return `${dialogHeader('手动复制', '剪贴板', d.parent ? iconButton('返回预览', 'manual-back', 'back') : '')}
+    <div class="dialog-main"><p>文本已选中，按系统复制快捷键即可复制。</p><textarea class="manual-copy" aria-label="待复制文本" readonly>${escapeHTML(d.text)}</textarea></div>`;
+      }
+      function renderDialog() {
+        const d = state.detail;
+        const previousScroll = $('.dialog-main', detail)?.scrollTop ?? 0;
+        const oldFocus = document.activeElement;
+        const position =
+          detail.contains(oldFocus) && oldFocus.dataset
+            ? Object.entries(oldFocus.dataset).filter(([key]) =>
+                [
+                  'action',
+                  'detailAction',
+                  'step',
+                  'value',
+                  'client',
+                  'tier',
+                ].includes(key),
+              )
+            : [];
+        detail.innerHTML =
+          d.kind === 'case'
+            ? caseMarkup(d)
+            : d.kind === 'skill'
+              ? skillDialog(d)
+              : d.kind === 'manual'
+                ? manualDialog(d)
+                : planDialog(d.p);
+        const sameButton =
+          position.length &&
+          $$('button', detail).find((el) =>
+            position.every(([k, v]) => el.dataset[k] === v),
+          );
+        if (sameButton) sameButton.focus({ preventScroll: true });
+        else if (detail.open && (!oldFocus.isConnected || oldFocus === detail))
+          $('#dialog-close', detail).focus({ preventScroll: true });
+        $('.dialog-main', detail).scrollTop = previousScroll;
+      }
+      function invokeText(d) {
+        const label = d.showSection
+          ? modules[d.section.type].name
+          : steps[d.step].name;
+        return `请使用已连接的 DTCVault MCP 服务。先列出可用工具，再查询 ${d.b.name}（${d.b.domain}）的「${label}」。返回漏斗步骤、页面参考、适用条件、技术栈和验证建议。标注来源、日期、数据口径与缺失字段。若没有对应工具或样本，说明缺失项。案例标识：${d.id}。`;
+      }
+      let toastTimer;
+      function toast(message, success = true) {
+        let target = $('#toast');
+        if (detail.open) {
+          target =
+            $('.toast', detail) ??
+            Object.assign(document.createElement('div'), {
+              className: 'toast',
+            });
+          target.setAttribute('role', 'status');
+          if (!target.isConnected) detail.append(target);
+        }
+        clearTimeout(toastTimer);
+        $('#toast').hidden = true;
+        target.innerHTML =
+          svg(success ? 'check' : 'doc', 'sm') +
+          `<span>${escapeHTML(message)}</span>`;
+        target.hidden = false;
+        toastTimer = setTimeout(() => {
+          target.hidden = true;
+        }, 2400);
+      }
+      async function copyText(value, message) {
+        try {
+          if (!navigator.clipboard?.writeText)
+            throw new Error('clipboard unavailable');
+          await navigator.clipboard.writeText(value);
+        } catch {
+          const host = detail.open ? detail : document.body;
+          const input = document.createElement('textarea');
+          input.value = value;
+          input.setAttribute('readonly', '');
+          input.style.cssText =
+            'position:fixed;left:0;top:0;opacity:0;pointer-events:none';
+          const old = document.activeElement;
+          host.append(input);
+          input.select();
+          input.setSelectionRange(0, value.length);
+          let copied = false;
+          try {
+            copied = document.execCommand('copy');
+          } catch {}
+          input.remove();
+          old?.focus({ preventScroll: true });
+          if (!copied) {
+            openDialog({ kind: 'manual', text: value, parent: state.detail });
+            requestAnimationFrame(() => $('.manual-copy', detail)?.select());
+            return;
+          }
+        }
+        toast(message);
+      }
+      function downloadSkill(s, b) {
+        const url = URL.createObjectURL(
+          new Blob([skillDocument(s, b)], {
+            type: 'text/markdown;charset=utf-8',
+          }),
+        );
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'SKILL.md';
+        document.body.append(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        toast('已导出 SKILL.md');
+      }
+      function syncShell() {
+        const shell = $('#shell');
+        const filtersOpen =
+          isCatalog() && state.mobileFilters && mobileLayout.matches;
+        shell.classList.toggle('wide', !isCatalog());
+        shell.classList.toggle(
+          'aside-collapsed',
+          state.collapsed && !mobileLayout.matches,
+        );
+        shell.classList.toggle('mobile-filters', filtersOpen);
+        $('.filter-backdrop').hidden = !filtersOpen;
+        main.inert = filtersOpen;
+        const trigger = $('#filter-trigger');
+        if (trigger)
+          trigger.setAttribute(
+            'aria-expanded',
+            String(
+              mobileLayout.matches ? state.mobileFilters : !state.collapsed,
+            ),
+          );
+      }
+      function setTheme() {
+        document.documentElement.dataset.theme = state.theme;
+        const label =
+          state.theme === 'dark' ? '切换到浅色主题' : '切换到深色主题';
+        $('#theme-button').innerHTML = svg(
+          state.theme === 'dark' ? 'sun' : 'moon',
+        );
+        $('#theme-button').setAttribute('aria-label', label);
+        $('#theme-button').title = label;
+      }
+      function readRoute() {
+        const key = location.hash.slice(1);
+        return routes.includes(key) ? key : 'flows';
+      }
+      function render(keepFocus = false) {
+        const active = document.activeElement;
+        const container = sidebar.contains(active)
+          ? sidebar
+          : main.contains(active)
+            ? main
+            : null;
+        const data = active?.dataset ? Object.entries(active.dataset) : [];
+        const id = active?.id;
+        const oldValue = active?.value;
+        $('.nav')
+          .querySelectorAll('[data-view]')
+          .forEach((el) => {
+            if (el.dataset.view === state.view)
+              el.setAttribute('aria-current', 'page');
+            else el.removeAttribute('aria-current');
+          });
+        $('#saved-button').setAttribute(
+          'aria-pressed',
+          String(state.savedOnly),
+        );
+        $('#search-clear').hidden = !state.search;
+        $('#shortcut').hidden = !!state.search;
+        if (isCatalog()) {
+          renderSidebar();
+          renderCatalog();
+        } else if (state.view === 'skills') renderSkills();
+        else renderMCP();
+        syncShell();
+        if (keepFocus && container) {
+          const candidate = id
+            ? $('#' + id, container)
+            : data.length
+              ? $$('button,input', container).find(
+                  (el) =>
+                    data.every(([key, value]) => el.dataset[key] === value) &&
+                    (el.tagName !== 'INPUT' || el.value === oldValue),
+                )
+              : null;
+          candidate?.focus({ preventScroll: true });
+        }
+      }
+      function changeView(view, record = true, focus = false) {
+        if (!routes.includes(view)) return;
+        const changed = state.view !== view;
+        state.view = view;
+        if (!isCatalog()) state.savedOnly = false;
+        state.mobileFilters = false;
+        if (record && changed) {
+          try {
+            history.pushState(null, '', '#' + view);
+          } catch {}
+        }
+        if (detail.open) detail.close();
+        render();
+        if (changed) window.scrollTo(0, 0);
+        if (focus) {
+          const heading = $('#hero-title') ?? $('#workspace-title') ?? main;
+          heading.setAttribute('tabindex', '-1');
+          heading.focus({ preventScroll: true });
+        }
+      }
+      function resetFilters() {
+        state.niche = 'all';
+        state.types.clear();
+        state.signals.clear();
+        state.savedOnly = false;
+      }
+      function clearSearch() {
+        state.search = '';
+        search.value = '';
+        render();
+      }
+      function setStep(step) {
+        state.detail.step = step;
+        state.detail.showSection = false;
+        renderDialog();
+      }
+      function toggleBookmark(id) {
+        const saved = state.bookmarks.has(id);
+        if (saved) state.bookmarks.delete(id);
+        else state.bookmarks.add(id);
+        store.set('bookmarks', [...state.bookmarks]);
+        render(true);
+        if (detail.open && state.detail.kind === 'case') renderDialog();
+        toast(saved ? '已取消收藏' : '已添加到收藏');
+      }
+      function caseAction(target) {
+        const d = state.detail;
+        const action = target.dataset.detailAction;
+        if (action === 'to-buy') setStep(2);
+        else if (action === 'to-article') setStep(d.b.hidden ? 1 : 2);
+        else if (action === 'checkout') toast('已到达演示结算入口');
+        else if (action === 'add-product' || action === 'add-bundle') {
+          d.quantity = action === 'add-bundle' ? d.tier : 1;
+          const discount =
+            action === 'add-bundle' ? [0, 0.1, 0.18][d.tier - 1] : 0;
+          const price =
+            action === 'add-bundle' || d.purchase === 'single'
+              ? d.b.regular
+              : d.b.price;
+          d.cartPrice =
+            Math.round(price * d.quantity * (1 - discount) * 100) / 100;
+          setStep(3);
+        } else {
+          if (action === 'tier') d.tier = Number(target.dataset.tier);
+          if (action === 'extra') d.extra = !d.extra;
+          if (action === 'review-prev') d.review = (d.review + 2) % 3;
+          if (action === 'review-next') d.review = (d.review + 1) % 3;
+          renderDialog();
+        }
+      }
+      function setSearch(query) {
+        state.search = query;
+        if (state.view === 'mcp' && query.trim()) changeView('flows');
+        else render();
+      }
+      search.addEventListener('input', () => setSearch(search.value));
+      $('#search-clear').addEventListener('click', () => {
+        clearSearch();
+        search.focus();
+      });
+      mobileLayout.addEventListener('change', () => {
+        state.mobileFilters = false;
+        syncShell();
+      });
+      window.addEventListener('popstate', () => changeView(readRoute(), false));
+      window.addEventListener('keydown', (event) => {
+        if (
+          (event.metaKey || event.ctrlKey) &&
+          event.key.toLowerCase() === 'k' &&
+          !detail.open
+        ) {
+          event.preventDefault();
+          search.focus();
+          search.select();
+        }
+        if (event.key === 'Escape' && state.mobileFilters && !detail.open) {
+          state.mobileFilters = false;
+          syncShell();
+          $('#filter-trigger')?.focus();
+        }
+      });
+      sidebar.addEventListener(
+        'toggle',
+        (event) => {
+          if (event.target.dataset.group)
+            state.groups[event.target.dataset.group] = event.target.open;
+        },
+        true,
+      );
+      document.addEventListener('change', (event) => {
+        const el = event.target;
+        if (el.dataset.filter) {
+          const collection = state[el.dataset.filter];
+          if (el.checked) collection.add(el.value);
+          else collection.delete(el.value);
+          render(true);
+        } else if (el.id === 'sort') {
+          state.sort = el.value;
+          render(true);
+        } else if (el.name === 'mock-purchase' && detail.open) {
+          state.detail.purchase = el.value;
+          renderDialog();
+          $(`[name="mock-purchase"][value="${el.value}"]`, detail)?.focus({
+            preventScroll: true,
+          });
+        }
+      });
+      document.addEventListener('input', (event) => {
+        if (event.target.id === 'endpoint') {
+          state.endpoint = event.target.value;
+          updateConfig();
+        }
+      });
+      detail.addEventListener('click', (event) => {
+        if (event.target !== detail) return;
+        const rect = detail.getBoundingClientRect();
+        if (
+          event.clientX < rect.left ||
+          event.clientX > rect.right ||
+          event.clientY < rect.top ||
+          event.clientY > rect.bottom
+        )
+          detail.close();
+      });
+      detail.addEventListener('close', () => {
+        if (!detail.open) state.detail = null;
+      });
+      document.addEventListener('click', (event) => {
+        if (!(event.target instanceof Element)) return;
+        const el = event.target.closest('button');
+        if (!el) return;
+        if (el.dataset.view) {
+          const focus =
+            !!el.closest('main,dialog') && el.dataset.view !== state.view;
+          changeView(el.dataset.view, true, focus);
+          return;
+        }
+        if (el.dataset.detailAction) {
+          caseAction(el);
+          return;
+        }
+        const { action, value, id, client, step } = el.dataset;
+        const d = state.detail;
+        switch (action) {
+          case 'theme':
+            state.theme = state.theme === 'dark' ? 'light' : 'dark';
+            store.set('theme', state.theme);
+            setTheme();
+            break;
+          case 'saved':
+            state.savedOnly = !state.savedOnly;
+            if (state.savedOnly && !isCatalog()) changeView('flows');
+            else render();
+            window.scrollTo(0, 0);
+            break;
+          case 'filters':
+            if (mobileLayout.matches) {
+              state.mobileFilters = !state.mobileFilters;
+              syncShell();
+              (state.mobileFilters
+                ? $('.side-head button', sidebar)
+                : $('#filter-trigger')
+              )?.focus({ preventScroll: true });
+            } else {
+              state.collapsed = !state.collapsed;
+              syncShell();
+              $('#filter-trigger')?.focus({ preventScroll: true });
+            }
+            break;
+          case 'niche':
+            state.niche = value;
+            render(true);
+            break;
+          case 'clear-types':
+            state.types.clear();
+            render(true);
+            break;
+          case 'chip-type':
+            if (state.types.has(value)) state.types.delete(value);
+            else state.types.add(value);
+            render(true);
+            break;
+          case 'device':
+            state.device = value;
+            store.set('device', value);
+            render(true);
+            break;
+          case 'reset-filters':
+            resetFilters();
+            render(true);
+            break;
+          case 'reset-all':
+            resetFilters();
+            clearSearch();
+            $('#workspace-title')?.focus({ preventScroll: true });
+            break;
+          case 'browse':
+            $('#workspace').scrollIntoView({
+              behavior: matchMedia('(prefers-reduced-motion: reduce)').matches
+                ? 'auto'
+                : 'smooth',
+            });
+            $('#workspace-title').focus({ preventScroll: true });
+            break;
+          case 'top':
+            window.scrollTo({
+              top: 0,
+              behavior: matchMedia('(prefers-reduced-motion: reduce)').matches
+                ? 'auto'
+                : 'smooth',
+            });
+            $('.brand').focus({ preventScroll: true });
+            break;
+          case 'detail':
+            openCase(id);
+            break;
+          case 'bookmark':
+            toggleBookmark(id);
+            break;
+          case 'close-dialog':
+            detail.close();
+            break;
+          case 'step':
+            setStep(Number(step));
+            break;
+          case 'section-preview':
+            d.showSection = true;
+            renderDialog();
+            break;
+          case 'copy-case':
+            copyText(invokeText(d), '已复制 MCP 调用指令');
+            break;
+          case 'generate':
+            openDialog({
+              kind: 'skill',
+              s: selectedSkill(d),
+              tab: 'md',
+              client: state.client,
+              parent: d,
+            });
+            $('.dialog-main', detail).scrollTop = 0;
+            break;
+          case 'detail-back':
+            openDialog(d.parent);
+            $('.dialog-main', detail).scrollTop = 0;
+            break;
+          case 'skill':
+          case 'skill-install':
+            openDialog({
+              kind: 'skill',
+              s: skills.find((item) => item.id === id),
+              tab: action === 'skill' ? 'md' : 'install',
+              client: state.client,
+            });
+            break;
+          case 'skill-tab':
+            d.tab = value;
+            renderDialog();
+            break;
+          case 'skill-client':
+            d.client = client;
+            renderDialog();
+            break;
+          case 'copy-install':
+            copyText(
+              installCommand(d.s, brandById(d.s.brand), d.client),
+              '已复制安装命令',
+            );
+            break;
+          case 'copy-skill':
+            copyText(
+              skillDocument(d.s, brandById(d.s.brand)),
+              '已复制 SKILL.md',
+            );
+            break;
+          case 'download-skill':
+            downloadSkill(d.s, brandById(d.s.brand));
+            break;
+          case 'mcp-client':
+            state.client = client;
+            render(true);
+            break;
+          case 'copy-config':
+            if (endpointValid()) copyText(configuration(), '已复制 MCP 配置');
+            break;
+          case 'billing':
+            state.billing = value;
+            render(true);
+            break;
+          case 'plan': {
+            const p = plans.find((item) => item.id === id);
+            if (id === 'free') {
+              clearSearch();
+              changeView('skills');
+              openDialog({
+                kind: 'skill',
+                s: skills[0],
+                tab: 'install',
+                client: state.client,
+              });
+            } else openDialog({ kind: 'plan', p });
+            break;
+          }
+          case 'manual-back':
+            if (d.parent) openDialog(d.parent);
+            else detail.close();
+            break;
+        }
+      });
+      state.view = readRoute();
+      if (!/Mac|iPhone|iPad/.test(navigator.platform))
+        $('#shortcut').textContent = 'Ctrl K';
+      setTheme();
+      render();
+    </script>
+  </body>
+</html>
